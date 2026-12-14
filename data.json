@@ -1,0 +1,1088 @@
+{
+  "exportedAt": "2026-12-14T08:38:13.091515+00:00",
+  "meta": {
+    "plan": {
+      "title": "خطة المشروع"
+    }
+  },
+  "phases": {
+    "h07jbvz0qkt8juq3hwyd": {
+      "name": "مرحلة Revamp",
+      "order": 6,
+      "status": "todo"
+    },
+    "p1": {
+      "name": "إقفال المرحلة السابقة وتهيئة الفريق والإطلاق ١",
+      "order": 1,
+      "status": "done"
+    },
+    "p2": {
+      "name": "إقفال المرحلة السابقة وتهيئة الفريق والإطلاق ٢",
+      "order": 2,
+      "status": "done"
+    },
+    "p3": {
+      "name": "إقفال المرحلة السابقة وتهيئة الفريق والإطلاق 3",
+      "order": 3,
+      "status": "done"
+    },
+    "p4": {
+      "name": "استكمال أهداف منتجات المنظومة لعام 2026",
+      "order": 4,
+      "status": "progress"
+    },
+    "p5": {
+      "name": "مرحلة اقفال اساسية لمنظومة رصد",
+      "order": 5,
+      "status": "todo"
+    },
+    "p6": {
+      "name": "رؤية لعام 2027",
+      "order": 7,
+      "status": "todo"
+    }
+  },
+  "goals": {
+    "4dxk0il4kaca3ksl6cmv": {
+      "done": false,
+      "kind": "section",
+      "order": 23,
+      "phaseId": "p4",
+      "text": "تواجد"
+    },
+    "5o6wwxxs7gvdln5yg1mj": {
+      "done": false,
+      "kind": "goal",
+      "order": 26,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "اضافة شعار للفرع وعكسها في المطبوعات"
+    },
+    "7x0ljeb3cu95wh9sk723": {
+      "done": false,
+      "kind": "section",
+      "order": 22,
+      "phaseId": "p4",
+      "text": "فوترة"
+    },
+    "a01": {
+      "done": true,
+      "kind": "goal",
+      "order": 1,
+      "phaseId": "p1",
+      "tags": [
+        "rasd"
+      ],
+      "text": "صفحة Landing Page"
+    },
+    "a02": {
+      "done": true,
+      "kind": "goal",
+      "order": 2,
+      "phaseId": "p1",
+      "text": "دعم التواصل مع Unifonic"
+    },
+    "a03": {
+      "done": true,
+      "kind": "goal",
+      "order": 3,
+      "phaseId": "p1",
+      "text": "الملف الشخصي"
+    },
+    "a04": {
+      "done": true,
+      "kind": "goal",
+      "order": 4,
+      "phaseId": "p1",
+      "text": "إعدادات المنشأة- بيانات المنشأة (تعديل)"
+    },
+    "a05": {
+      "done": true,
+      "kind": "goal",
+      "order": 5,
+      "phaseId": "p1",
+      "text": "إعدادات المنشأة- تفاصيل الاشتراك"
+    },
+    "a06": {
+      "done": true,
+      "kind": "goal",
+      "order": 6,
+      "phaseId": "p1",
+      "text": "إدارة المستخدمين (اضافة مستخدم، اضافة مستخدم من تواجد، اعادة ارسال الدعوة، تعديل، حذف، تفعيل/ايقاف تفعيل)"
+    },
+    "a07": {
+      "done": true,
+      "kind": "goal",
+      "order": 7,
+      "phaseId": "p1",
+      "text": "تجهيز الادوار المعرفة مسبقاً"
+    },
+    "a08": {
+      "done": true,
+      "kind": "goal",
+      "order": 8,
+      "phaseId": "p1",
+      "text": "تخصيص الباقة من لوحة التحكم"
+    },
+    "a09": {
+      "done": true,
+      "kind": "goal",
+      "order": 9,
+      "phaseId": "p1",
+      "text": "ترقية الاشتراك"
+    },
+    "a10": {
+      "done": true,
+      "kind": "goal",
+      "order": 10,
+      "phaseId": "p1",
+      "text": "تجديد الاشتراك"
+    },
+    "a11": {
+      "done": true,
+      "kind": "goal",
+      "order": 11,
+      "phaseId": "p1",
+      "text": "استكمال الدفع"
+    },
+    "a12": {
+      "done": true,
+      "kind": "goal",
+      "order": 12,
+      "phaseId": "p1",
+      "text": "الاشتراك في نظام آخر للمنشأة"
+    },
+    "a13": {
+      "done": true,
+      "kind": "goal",
+      "order": 13,
+      "phaseId": "p1",
+      "text": "إضافة منشأة والاشتراك بنظام مجاني/مدفوع"
+    },
+    "a14": {
+      "done": true,
+      "kind": "goal",
+      "order": 14,
+      "phaseId": "p1",
+      "text": "التجهيز لنقل البيانات لمنظومة رصد إلى المنظومة الجديدة"
+    },
+    "a15": {
+      "done": true,
+      "kind": "goal",
+      "order": 15,
+      "phaseId": "p1",
+      "text": "التجهيز لنقل بيانات المستخدمين القديمة إلى المنظومة الجديدة SSO"
+    },
+    "a1eiv2ntw41cl6ih169k": {
+      "done": false,
+      "kind": "goal",
+      "order": -3,
+      "phaseId": "p5",
+      "tags": [
+        "general",
+        "fix",
+        "review"
+      ],
+      "text": "الملاحظات والمشاكل من المرحلة السابقة ( سبرنت 3)"
+    },
+    "b01": {
+      "done": true,
+      "kind": "goal",
+      "order": 2.5,
+      "phaseId": "p2",
+      "tags": [
+        "fawtara"
+      ],
+      "text": "فوترة - تقرير أعمار الديون في الفوترة"
+    },
+    "b02": {
+      "done": true,
+      "kind": "goal",
+      "order": 2,
+      "phaseId": "p2",
+      "tags": [
+        "fawtara"
+      ],
+      "text": "فوترة - تقرير الوضع المالي للعملاء ( تقرير جديد)"
+    },
+    "b03": {
+      "done": true,
+      "kind": "goal",
+      "order": 3,
+      "phaseId": "p2",
+      "tags": [
+        "fawtara"
+      ],
+      "text": "فوترة - عكس الهوية الخاصة بمنظومة رصد على رصد الفوترة بما يتوافق مع الهوية الجديدة."
+    },
+    "b04": {
+      "done": true,
+      "kind": "goal",
+      "order": 4,
+      "phaseId": "p2",
+      "tags": [
+        "fawtara"
+      ],
+      "text": "فوترة-تحسين تقرير حركة المبيعات."
+    },
+    "b05": {
+      "done": true,
+      "kind": "goal",
+      "order": 5,
+      "phaseId": "p2",
+      "tags": [
+        "fawtara"
+      ],
+      "text": "فوترة-تحسين تقرير فواتير المبيعات."
+    },
+    "b06": {
+      "done": true,
+      "kind": "goal",
+      "order": 6,
+      "phaseId": "p2",
+      "tags": [
+        "fawtara"
+      ],
+      "text": "فوترة-إضافة تقرير المطالبات المالية."
+    },
+    "b07": {
+      "done": true,
+      "kind": "goal",
+      "order": 7,
+      "phaseId": "p2",
+      "tags": [
+        "fawtara"
+      ],
+      "text": "فوترة -إضافة تقرير المشتريات."
+    },
+    "b08": {
+      "done": true,
+      "kind": "goal",
+      "order": 8,
+      "phaseId": "p2",
+      "tags": [
+        "rasd"
+      ],
+      "text": "رصد - عكس حالات الباقات على لوحة التحكم والتأكد من صحة عرضها."
+    },
+    "b09": {
+      "done": true,
+      "kind": "goal",
+      "order": 9,
+      "phaseId": "p2",
+      "tags": [
+        "rasd"
+      ],
+      "text": "رصد - تنفيذ قصص المستخدم الخاصة بمتطلبات الأمن السيبراني، دون تضمين أعمال الترقية التقنية (Technology Upgrade) ضمن النطاق الحالي."
+    },
+    "b10": {
+      "done": true,
+      "kind": "goal",
+      "order": 10,
+      "phaseId": "p2",
+      "tags": [
+        "rasd"
+      ],
+      "text": "رصد - التأكد من إتمام التكامل مع رصد الاشتراكات و ذلك بإصدار الفواتير بشكل آلي من رصد الفوترة"
+    },
+    "b11": {
+      "done": true,
+      "kind": "goal",
+      "order": 11,
+      "phaseId": "p2",
+      "tags": [
+        "rasd"
+      ],
+      "text": "رصد - العمل على توفير نسخة من منظومة رصد على بيئة Staging."
+    },
+    "b12": {
+      "done": true,
+      "kind": "goal",
+      "order": 12,
+      "phaseId": "p2",
+      "tags": [
+        "tawajud"
+      ],
+      "text": "تواجد - العمل على متطلبات تحديد الموقع بدقة."
+    },
+    "b13": {
+      "done": true,
+      "kind": "goal",
+      "order": 13,
+      "phaseId": "p2",
+      "tags": [
+        "tawajud"
+      ],
+      "text": "تواجد - إغلاق متطلبات بصمة الصوت (Mobile / Web)."
+    },
+    "b14": {
+      "done": true,
+      "kind": "goal",
+      "order": 14,
+      "phaseId": "p2",
+      "tags": [
+        "tawajud"
+      ],
+      "text": "تواجد - عكس الهوية الخاصة بمنظومة رصد على رصد التواجد بما يتوافق مع الهوية الجديدة."
+    },
+    "b15": {
+      "done": true,
+      "kind": "goal",
+      "order": 15,
+      "phaseId": "p2",
+      "tags": [
+        "tawajud"
+      ],
+      "text": "تواجد - إغلاق المتطلبات الخاصة بخاصية Beacon"
+    },
+    "b2xkgckht2z7zn4y2kdq": {
+      "done": false,
+      "kind": "section",
+      "order": 0,
+      "phaseId": "p4",
+      "text": "التطبيقات"
+    },
+    "b6f7e0gbrdreg5hlw506": {
+      "done": false,
+      "kind": "goal",
+      "order": -2,
+      "owner": "ندى السيد",
+      "phaseId": "p5",
+      "stage": "both-done",
+      "sys": "rasd",
+      "tags": [
+        "general"
+      ],
+      "teams": [
+        "ba"
+      ],
+      "text": "تحسين آلية الترقية والتجديد",
+      "waiting": "dev"
+    },
+    "c01": {
+      "done": true,
+      "kind": "goal",
+      "order": 1,
+      "phaseId": "p3",
+      "text": "التأكد من فعالية و التأكد من محاكاة لعملية الاطلاق مع فريق الحلول"
+    },
+    "c02": {
+      "done": true,
+      "kind": "goal",
+      "order": 2,
+      "phaseId": "p3",
+      "tags": [
+        "cp"
+      ],
+      "text": "Admin - الباقة المخصصة/ الباقة الاساسية"
+    },
+    "c03": {
+      "done": true,
+      "kind": "goal",
+      "order": 3,
+      "phaseId": "p3",
+      "tags": [
+        "fawtara"
+      ],
+      "text": "فوترة - التكامل مع أودو بشكل متكامل على ان يتم إنشاء القيد في أودو بمجرد إنشاء فاتورة بناءا على اشتراك جديد من رصد الاشتراكات"
+    },
+    "c04": {
+      "done": false,
+      "kind": "goal",
+      "order": 2,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "إضافة lookup خاص بأسباب الالغاء"
+    },
+    "c05": {
+      "done": true,
+      "kind": "goal",
+      "order": 5,
+      "phaseId": "p3",
+      "text": "وضع خطة للإطلاق على البيئة الفعلية و آلية عمل Rollback"
+    },
+    "c06": {
+      "done": true,
+      "kind": "goal",
+      "order": 6,
+      "phaseId": "p3",
+      "text": "الاطلاق على البيئة الفعلية"
+    },
+    "d02": {
+      "done": false,
+      "kind": "goal",
+      "order": -1.625,
+      "owner": "رغد الحجيلان",
+      "phaseId": "p5",
+      "stage": "design",
+      "sys": "rasd",
+      "tags": [
+        "newreq"
+      ],
+      "teams": [
+        "ba"
+      ],
+      "text": "إضافة صفحة تعريفية تخص نظام رصد اللجان على منظومة رصد السحابية",
+      "waiting": "ux"
+    },
+    "d03": {
+      "done": false,
+      "kind": "goal",
+      "order": 22.75,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "اضافة المرفقات في فاتورة المبيعات"
+    },
+    "d04": {
+      "done": false,
+      "kind": "goal",
+      "order": 22.5,
+      "phaseId": "p4",
+      "tags": [
+        "check"
+      ],
+      "text": "التأكد من عمل التكامل من مشاركة الفواتير مع الهيئة بشكل كامل و مؤكد"
+    },
+    "d05": {
+      "done": false,
+      "kind": "goal",
+      "order": 5,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "أتاحة كامل المميزات في الباقة المجانية"
+    },
+    "d06": {
+      "done": false,
+      "kind": "goal",
+      "order": 22.9375,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "إضافة أسم المنشأة بالانجليزية على مستند طباعة الفاتورة"
+    },
+    "d07": {
+      "done": false,
+      "kind": "goal",
+      "order": -1.75,
+      "owner": "ندى السيد",
+      "phaseId": "p5",
+      "stage": "both-done",
+      "sys": "fawtara",
+      "tags": [
+        "review"
+      ],
+      "teams": [
+        "ba"
+      ],
+      "text": "ملاحظات اجتماع Review Sprint 1",
+      "waiting": "dev"
+    },
+    "d08": {
+      "done": false,
+      "kind": "goal",
+      "order": 22.96875,
+      "phaseId": "p4",
+      "tags": [
+        "newreq"
+      ],
+      "text": "حذف شعار رصد من قالب الفاتورة ، و إضافة رصد الفوترة بخط صغير في الفاتورة مع تغيير الالوان"
+    },
+    "d09": {
+      "done": false,
+      "kind": "goal",
+      "order": 22.984375,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "البحث بنوع الضريبة"
+    },
+    "d10": {
+      "done": false,
+      "kind": "goal",
+      "order": -1.6875,
+      "owner": "هيفاء الحسني",
+      "phaseId": "p5",
+      "stage": "analysis-done",
+      "sys": "fawtara",
+      "tags": [
+        "general"
+      ],
+      "teams": [
+        "ba"
+      ],
+      "text": "مربع نص حر في عروض الأسعار",
+      "waiting": ""
+    },
+    "d11": {
+      "done": false,
+      "kind": "goal",
+      "order": 22.9921875,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "إضافة أسم الفرع ان يقبل حروف و ارقام"
+    },
+    "d13": {
+      "done": false,
+      "kind": "goal",
+      "order": 24,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "تقييد البصمة في ايام نهاية الاسبوع"
+    },
+    "d14": {
+      "done": false,
+      "kind": "goal",
+      "order": 25,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "إدخال الاستئذان بالدقائق"
+    },
+    "d16": {
+      "done": false,
+      "kind": "goal",
+      "order": 0.75,
+      "phaseId": "p4",
+      "tags": [
+        "fix"
+      ],
+      "text": "تمييز التعاميم الموقف تفعيلها في تطبيق التواجد"
+    },
+    "d17": {
+      "done": false,
+      "kind": "goal",
+      "order": 17,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "إضافة معرف المنشأة أثناء إضافة الاشتراك"
+    },
+    "d18": {
+      "done": false,
+      "kind": "goal",
+      "order": 18,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "إضافة شعار المنشأة"
+    },
+    "d19": {
+      "done": false,
+      "kind": "goal",
+      "order": 0.25,
+      "owner": "هيفاء الحسني",
+      "phaseId": "p5",
+      "stage": "both-done",
+      "sys": "rasd",
+      "tags": [
+        "newreq"
+      ],
+      "teams": [
+        "ba"
+      ],
+      "text": "إدارة ال addons بشكل عام مع امكانية اضافة خصائص اثناء سريان الاشتراك"
+    },
+    "d20": {
+      "done": false,
+      "kind": "goal",
+      "order": -1.5625,
+      "owner": "فريق التصميم",
+      "phaseId": "p5",
+      "repList": [
+        {
+          "n": "رغد الحجيلان",
+          "t": "ba"
+        },
+        {
+          "n": "ليان المقيطب",
+          "t": "ux"
+        }
+      ],
+      "repsSet": true,
+      "stage": "design-done",
+      "sys": "rasd",
+      "tags": [
+        "newreq"
+      ],
+      "text": "استكمال إدارة المستخدمين و الصلاحيات من جهة الأشتراك و المشترك"
+    },
+    "d21": {
+      "done": false,
+      "kind": "goal",
+      "order": 0,
+      "phaseId": "h07jbvz0qkt8juq3hwyd",
+      "sys": "fawtara",
+      "tags": [
+        "newreq"
+      ],
+      "text": "الوحدات بالاضافة الى تقرير ( حركات الصنف )"
+    },
+    "d22": {
+      "done": false,
+      "kind": "goal",
+      "order": 0.875,
+      "owner": "منال ابوشامه",
+      "phaseId": "p5",
+      "reps": {
+        "ba": "",
+        "ux": ""
+      },
+      "stage": "both-done",
+      "sys": "tawajud",
+      "tags": [
+        "newreq"
+      ],
+      "teams": [
+        "ba"
+      ],
+      "text": "الإجازات"
+    },
+    "e01": {
+      "done": false,
+      "kind": "goal",
+      "order": 1,
+      "phaseId": "h07jbvz0qkt8juq3hwyd",
+      "text": "التأكد من التكامل مع جميع متطلبات البنية التحتية"
+    },
+    "e02": {
+      "done": false,
+      "kind": "goal",
+      "order": 2,
+      "phaseId": "h07jbvz0qkt8juq3hwyd",
+      "tags": [
+        "rasd",
+        "tawajud",
+        "fawtara"
+      ],
+      "text": "و مرحلة الrevamp لمنظومة رصد السحابية"
+    },
+    "e03": {
+      "done": false,
+      "kind": "goal",
+      "order": 3,
+      "phaseId": "h07jbvz0qkt8juq3hwyd",
+      "text": "إضافة ملف لكي يتم الاسترداد منه + OCR"
+    },
+    "e04": {
+      "done": false,
+      "kind": "goal",
+      "order": 5,
+      "phaseId": "h07jbvz0qkt8juq3hwyd",
+      "tags": [
+        "tawajud"
+      ],
+      "text": "إعدادات خاصة بتوقيت الدول ضبطها لتكون مفهومة وواضحة للعميل"
+    },
+    "e05": {
+      "done": false,
+      "kind": "goal",
+      "order": -1.65625,
+      "owner": "ندى السيد",
+      "phaseId": "p5",
+      "stage": "analysis-done",
+      "sys": "fawtara",
+      "tags": [
+        "general"
+      ],
+      "teams": [
+        "ba"
+      ],
+      "text": "مبلغ بعد الضريبة بمسمى يحدده العميل (زيادة، خصم، تأمين)"
+    },
+    "e06": {
+      "done": false,
+      "kind": "goal",
+      "order": 6,
+      "phaseId": "h07jbvz0qkt8juq3hwyd",
+      "text": "التكامل مع New integration Layer"
+    },
+    "f01": {
+      "done": false,
+      "kind": "goal",
+      "order": 1,
+      "phaseId": "p6",
+      "tags": [
+        "rasd",
+        "tawajud",
+        "fawtara"
+      ],
+      "text": "دعم التكامل مع أدوات الذكاء الاصطناعي"
+    },
+    "f02": {
+      "done": false,
+      "kind": "goal",
+      "order": 2,
+      "phaseId": "p6",
+      "tags": [
+        "fawtara"
+      ],
+      "text": "نظام مالي مصغر"
+    },
+    "f06": {
+      "done": false,
+      "kind": "goal",
+      "order": 6,
+      "phaseId": "p6",
+      "tags": [
+        "rasd",
+        "cp"
+      ],
+      "text": "إلغاء الاشتراك من خلال العميل"
+    },
+    "f10": {
+      "done": false,
+      "kind": "section",
+      "order": 10,
+      "phaseId": "p6",
+      "text": "إدارة المنشآت"
+    },
+    "f11": {
+      "done": false,
+      "kind": "goal",
+      "order": 11,
+      "phaseId": "p6",
+      "text": "إيقاف تفعيل المنشأة دون حذفها"
+    },
+    "f16": {
+      "done": false,
+      "kind": "section",
+      "order": 16,
+      "phaseId": "p6",
+      "text": "التجديدات و متابعة الاشعارات"
+    },
+    "f17": {
+      "done": false,
+      "kind": "goal",
+      "order": 17,
+      "phaseId": "p6",
+      "text": "سجل التجديدات بالأضافة الى متابعة الاشتراكات السابقة"
+    },
+    "f18": {
+      "done": false,
+      "kind": "goal",
+      "order": 18,
+      "phaseId": "p6",
+      "text": "إرسال إشعارات للعملاء للمشتركين في الباقات المدفوعة"
+    },
+    "f19": {
+      "done": false,
+      "kind": "section",
+      "order": 19,
+      "phaseId": "p6",
+      "text": "تصنيف العملاء و مصادرهم"
+    },
+    "f20": {
+      "done": false,
+      "kind": "goal",
+      "order": 20,
+      "phaseId": "p6",
+      "text": "تقارير خاصة ب (نوع العميل ، مصدر العميل ، حالة الاشتراك )"
+    },
+    "f21": {
+      "done": false,
+      "kind": "goal",
+      "order": 21,
+      "phaseId": "p6",
+      "text": "إضافة فلاتر البحث الشاملة لسهولة البحث"
+    },
+    "f22": {
+      "done": false,
+      "kind": "section",
+      "order": 22,
+      "phaseId": "p6",
+      "text": "إدارة و عرض السجلات"
+    },
+    "f23": {
+      "done": false,
+      "kind": "goal",
+      "order": 23,
+      "phaseId": "p6",
+      "text": "إظهار و إخفاء الاعمدة ، تصدير السجلات ، تخصيص عرض البيانات"
+    },
+    "f24": {
+      "done": false,
+      "kind": "section",
+      "order": 24,
+      "phaseId": "p6",
+      "text": "لوحة المعلومات و المؤشرات"
+    },
+    "f25": {
+      "done": false,
+      "kind": "goal",
+      "order": 25,
+      "phaseId": "p6",
+      "text": "لوحة معلومات شاملة و كاملة"
+    },
+    "f26": {
+      "done": false,
+      "kind": "section",
+      "order": 26,
+      "phaseId": "p6",
+      "text": "إدارة محتوي العملاء"
+    },
+    "f27": {
+      "done": false,
+      "kind": "goal",
+      "order": 27,
+      "phaseId": "p6",
+      "text": "الاراء و التعليقات ، شعارات العملاء ، دليل المستخدم"
+    },
+    "f28": {
+      "done": false,
+      "kind": "section",
+      "order": 28,
+      "phaseId": "p6",
+      "text": "إدارة المستخدمين و الصلاحيات"
+    },
+    "f29": {
+      "done": false,
+      "kind": "goal",
+      "order": 29,
+      "phaseId": "p6",
+      "text": "إدارة مستخدمين الادمن و صلاحياتهم بشكل مفصل"
+    },
+    "f30": {
+      "done": false,
+      "kind": "section",
+      "order": 30,
+      "phaseId": "p6",
+      "text": "سجل العمليات و التدقيق"
+    },
+    "f31": {
+      "done": false,
+      "kind": "goal",
+      "order": 31,
+      "phaseId": "p6",
+      "text": "سجل العمليات (Aduit log)"
+    },
+    "f32": {
+      "done": false,
+      "kind": "goal",
+      "order": 32,
+      "phaseId": "p6",
+      "text": "📋 إعدادات المنشأة - المدفوعات (سجل، طباعة المدفوعات)"
+    },
+    "f33": {
+      "done": false,
+      "kind": "goal",
+      "order": 33,
+      "phaseId": "p6",
+      "text": "📋 معالجة الباقة المخصصة للعملاء الحاليين"
+    },
+    "f34": {
+      "done": false,
+      "kind": "goal",
+      "order": 34,
+      "phaseId": "p6",
+      "text": "📋 اشتراك في باقة مخصصة وتخصيص المزايا من لوحة التحكم"
+    },
+    "f35": {
+      "done": false,
+      "kind": "goal",
+      "order": 35,
+      "phaseId": "p6",
+      "tags": [
+        "fawtara"
+      ],
+      "text": "فوترة- وجود طبقة تكامل خارجية مع رصد الفوترة و ذلك لإصدار الفواتير من فوترة و مشاركة الفواتير مع الهيئة"
+    },
+    "f36": {
+      "done": false,
+      "kind": "goal",
+      "order": 3,
+      "phaseId": "p6",
+      "tags": [
+        "tawajud"
+      ],
+      "text": "تواجد - دعم Nearby"
+    },
+    "f37": {
+      "done": false,
+      "kind": "goal",
+      "order": 7,
+      "owner": "محمد المرشدي",
+      "phaseId": "h07jbvz0qkt8juq3hwyd",
+      "stage": "todo",
+      "sys": "tawajud",
+      "tags": [
+        "newreq"
+      ],
+      "teams": [
+        "mobile"
+      ],
+      "text": "تواجد - دعم تسجيل البصمات Offline",
+      "waiting": "mobile"
+    },
+    "g2s7y2onbdax6a80xkwm": {
+      "done": false,
+      "kind": "section",
+      "order": 2.375,
+      "phaseId": "p4",
+      "text": "منظومة رصد"
+    },
+    "kg6hgg36zjti2gwcyq43": {
+      "done": false,
+      "kind": "goal",
+      "order": 22.99609375,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "اضافة شعار للفرع وعكسها في المطبوعات"
+    },
+    "kz2w9op6kq02iypl5691": {
+      "done": false,
+      "kind": "goal",
+      "order": 0.5,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "تحسين تطبيق فوترة وتواجد فيما يخص security"
+    },
+    "p4yggxbhsrhohxk25qbv": {
+      "done": false,
+      "kind": "goal",
+      "order": -1.71875,
+      "owner": "رغد الحجيلان",
+      "phaseId": "p5",
+      "stage": "analysis-done",
+      "sys": "rasd",
+      "tags": [
+        "general"
+      ],
+      "teams": [
+        "ba"
+      ],
+      "text": "تعديل بيانات المنشأة , تعديل بيانات حساب المستخدم"
+    },
+    "px7corv3nz98qjqk6smv": {
+      "done": false,
+      "kind": "goal",
+      "order": -1.5,
+      "owner": "فريق الحلول",
+      "phaseId": "p5",
+      "repList": [
+        {
+          "n": "بسمة الراشد",
+          "t": "sol"
+        }
+      ],
+      "repsSet": true,
+      "stage": "todo",
+      "sys": "cp",
+      "tags": [
+        "newreq"
+      ],
+      "teams": [
+        "sol"
+      ],
+      "text": "اعادة هيكلة لوحة التحكم - ادارة الاشتراكات"
+    },
+    "q0mae0h5ql1zsv2h5n40": {
+      "done": false,
+      "kind": "section",
+      "order": 1,
+      "phaseId": "p4",
+      "text": "لوحة التحكم"
+    },
+    "s1uncv92i9ifml9soh2r": {
+      "done": false,
+      "kind": "goal",
+      "order": 1.875,
+      "owner": "ندى السيد",
+      "phaseId": "p5",
+      "stage": "todo",
+      "sys": "fawtara-app",
+      "tags": [
+        "general"
+      ],
+      "text": "معالجة وتحسين آلية اصدار الفواتير في التطبيق لفوترة - تحديات المستخدم"
+    },
+    "u0hh8k5f5476nep5eiqu": {
+      "done": false,
+      "kind": "goal",
+      "order": 7,
+      "phaseId": "p4",
+      "tags": [
+        "review"
+      ],
+      "text": "اعادة تصميم شاشة عرض تفاصيل الاشتراك"
+    },
+    "ux4y520t5kfh70z2zoic": {
+      "done": false,
+      "kind": "goal",
+      "order": 2.25,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "التحكم في انشاء اشعار دائن عند الغاء الاشتراك"
+    },
+    "wxx7dr16wu01zcqidpo5": {
+      "done": false,
+      "kind": "goal",
+      "order": 2.4375,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "Redis Instance"
+    },
+    "y3do677n1spj08blghdv": {
+      "done": false,
+      "kind": "goal",
+      "order": 22.875,
+      "phaseId": "p4",
+      "tags": [
+        "newreq"
+      ],
+      "text": "التكامل مع اودو"
+    },
+    "y53sdmjq7r8hf41ibtv9": {
+      "done": false,
+      "kind": "goal",
+      "order": 22.998046875,
+      "phaseId": "p4",
+      "tags": [
+        "general"
+      ],
+      "text": "اضافة مفاتيح الدول  لرقم الجوال في الفروع"
+    },
+    "jpua5edu7dq5k450bc79": {
+      "done": false,
+      "kind": "goal",
+      "order": 1.5,
+      "owner": "عباده سعيد",
+      "phaseId": "h07jbvz0qkt8juq3hwyd",
+      "stage": "dev",
+      "sys": "fawtara-app",
+      "systems": [
+        "fawtara-app",
+        "tawajud-app"
+      ],
+      "tags": [
+        "general"
+      ],
+      "text": "تشفير الاتصال بين تطبيقات الجوال والخوادم",
+      "waiting": "mobile"
+    }
+  }
+}

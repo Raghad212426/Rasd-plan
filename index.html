@@ -1,0 +1,1430 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>خطة المشروع</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+/* Layout: phase columns on a wrapping grid (stacked on phone); goals are cards you drag within or between phases */
+:root{
+  --bg:#F4F6FB; --surface:#FFFFFF; --surface-2:#EDF1F9; --line:#DCE2EF;
+  --fg:#05173A; --muted:#55627D; --accent:#2C54E5; --accent-soft:#E6ECFD; --brand:#2C54E5; --brand-2:#2272E8;
+  --done:#1E7A4F; --done-soft:#E2F2EA; --danger:#B4302A; --danger-soft:#FBE8E6;
+  --drop:#C9DAF1; --warn:#9A5B0B; --warn-soft:#FBF0DC;
+  --p0:#2C54E5; --p0s:#E6ECFD; --p1:#0E7C74; --p1s:#DDF3F0; --p2:#7A3FC9; --p2s:#F0E7FC; --p3:#B45309; --p3s:#FBF0DC; --p4:#BE185D; --p4s:#FCE7F1; --p5:#3F4C66; --p5s:#E7EBF1;
+  --t-rasd:#2C54E5; --t-rasd-bg:#E6ECFD; --t-taw:#0E7C74; --t-taw-bg:#DDF3F0; --t-fat:#7A3FC9; --t-fat-bg:#F0E7FC; --t-cp:#9A5B0B; --t-cp-bg:#FBF0DC;
+  --f-display:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1226; --surface:#121B33; --surface-2:#18233F; --line:#26324F;
+  --fg:#E8EDF7; --muted:#9BA8C2; --accent:#7C9BFF; --accent-soft:#1B2650; --brand:#2447C4; --brand-2:#2C66D0;
+  --done:#6CCB9A; --done-soft:#17322A; --danger:#F08C84; --danger-soft:#3A1E1D;
+  --drop:#26405F; --warn:#F2B866; --warn-soft:#3A2C15; --p0:#8FA8FF; --p0s:#1B2650; --p1:#5FD3C4; --p1s:#12332F; --p2:#C4A2F5; --p2s:#2A1D42; --p3:#F2B866; --p3s:#3A2C15; --p4:#F48FB8; --p4s:#3D1A2B; --p5:#A9B6CF; --p5s:#222C42; --t-rasd:#8FA8FF; --t-rasd-bg:#1B2650; --t-taw:#5FD3C4; --t-taw-bg:#12332F; --t-fat:#C4A2F5; --t-fat-bg:#2A1D42; --t-cp:#F2B866; --t-cp-bg:#3A2C15; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1226; --surface:#121B33; --surface-2:#18233F; --line:#26324F;
+  --fg:#E8EDF7; --muted:#9BA8C2; --accent:#7C9BFF; --accent-soft:#1B2650; --brand:#2447C4; --brand-2:#2C66D0;
+  --done:#6CCB9A; --done-soft:#17322A; --danger:#F08C84; --danger-soft:#3A1E1D;
+  --drop:#26405F; --warn:#F2B866; --warn-soft:#3A2C15; --p0:#8FA8FF; --p0s:#1B2650; --p1:#5FD3C4; --p1s:#12332F; --p2:#C4A2F5; --p2s:#2A1D42; --p3:#F2B866; --p3s:#3A2C15; --p4:#F48FB8; --p4s:#3D1A2B; --p5:#A9B6CF; --p5s:#222C42; --t-rasd:#8FA8FF; --t-rasd-bg:#1B2650; --t-taw:#5FD3C4; --t-taw-bg:#12332F; --t-fat:#C4A2F5; --t-fat-bg:#2A1D42; --t-cp:#F2B866; --t-cp-bg:#3A2C15; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:1280px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.band{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#FFFFFF}
+.band-in{max-width:1280px;margin:0 auto;padding-block:18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:14px}
+.logo{height:40px;width:auto}
+.band-auth{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+.band-auth[hidden]{display:none}
+.role-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 12px;font-weight:600}
+.band-btn{font:inherit;font-size:13px;color:#FFFFFF;background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:5px 12px;cursor:pointer}
+.band-btn:hover{background:rgba(255,255,255,.12)}
+.login{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(120deg,var(--brand),var(--brand-2))}
+.login[hidden]{display:none}
+.login-card{width:min(400px,100%);background:#FFFFFF;color:#05173A;border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.25);text-align:center}
+.login-card h1{margin:0;font-size:22px}
+.login-card p{margin:0;font-size:14px;color:#55627D}
+.login-card input{font:inherit;font-size:18px;letter-spacing:.12em;text-align:center;padding:12px 14px;border:1.5px solid #DCE2EF;border-radius:10px;direction:ltr}
+.login-card input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.login-card button{font:inherit;font-size:15px;font-weight:700;padding:12px;border:0;border-radius:10px;background:var(--brand);color:#FFFFFF;cursor:pointer}
+.login-card button:disabled{opacity:.6;cursor:default}
+.login-err{color:#B42318;font-size:13px;min-height:18px}
+.codes-dlg{position:fixed;inset:0;z-index:90;background:rgba(5,23,58,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.codes-dlg[hidden]{display:none}
+.codes-card{width:min(420px,100%);background:#FFFFFF;color:#05173A;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.codes-card h2{margin:0;font-size:17px}
+.codes-card label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.codes-card input{font:inherit;font-size:14px;padding:9px 11px;border:1px solid #DCE2EF;border-radius:8px;direction:ltr;text-align:left}
+.codes-card .row{display:flex;gap:8px;justify-content:flex-end}
+.codes-card .row button{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:8px;border:1px solid #DCE2EF;background:#FFFFFF;cursor:pointer}
+.codes-card .row button.pri{background:var(--brand);color:#FFFFFF;border-color:var(--brand)}
+.codes-note{font-size:12px;color:#55627D;margin:0}
+.band-sub{font-size:13px;opacity:.85;border-inline-start:1px solid rgba(255,255,255,.35);padding-inline-start:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.top-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.eyebrow{font-size:12px;letter-spacing:.04em;color:var(--muted)}
+h1{margin:0;font-family:var(--f-display);font-size:clamp(22px,3vw,28px);font-weight:700;text-wrap:balance}
+.summary{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.status{font-size:13px;color:var(--muted)}
+.status.warn{color:var(--danger)}
+
+.editable{background:none;border:0;padding:2px 6px;margin:-2px -6px;border-radius:6px;text-align:right;max-width:100%;overflow-wrap:anywhere}
+.can-edit .editable:hover{background:var(--surface-2)}
+.edit-input{width:100%;box-sizing:border-box;border:1px solid var(--accent);border-radius:8px;padding:6px 10px;background:var(--surface);font-size:inherit;font-weight:inherit;font-family:inherit}
+
+.btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:600}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn-primary:hover{color:var(--surface);filter:brightness(1.08)}
+
+.board-wrap{position:relative;min-width:0}
+.board{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding-bottom:12px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.board > .phase{flex:0 0 min(340px,86vw);scroll-snap-align:start}
+.board > .empty-board{flex:1}
+.board.single > .phase{flex:1 1 auto;max-width:760px;margin-inline:auto}
+.f-select{font:inherit;font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);max-width:min(420px,70vw)}
+.board-nav{display:flex;align-items:center;gap:8px}
+.board-nav .lab{font-size:13px;color:var(--muted);margin-inline-end:auto}
+.nav-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--fg)}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.phase.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.phase-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.phase-tag{font-family:var(--f-display);font-size:12px;font-weight:600;padding:2px 9px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-variant-numeric:tabular-nums}
+.st{border:0;font-size:12px;font-weight:600;padding:2px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:5px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-todo{background:var(--surface-2);color:var(--muted)}
+.st-progress{background:var(--warn-soft);color:var(--warn)}
+.st-done{background:var(--done-soft);color:var(--done)}
+.st:disabled{cursor:default}
+.st-wrap{position:relative;display:inline-flex}
+.st-wrap select.st{appearance:none;-webkit-appearance:none;cursor:pointer;font-family:inherit;padding-inline-end:22px;height:24px}
+.st-wrap select.st::before{display:none}
+.st-wrap::before{content:"";position:absolute;inset-inline-start:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:currentColor;pointer-events:none}
+.st-wrap select.st{padding-inline-start:21px}
+.st-wrap::after{content:"▾";position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-52%);font-size:11px;pointer-events:none}
+.st-wrap.st-todo{color:var(--muted)} .st-wrap.st-progress{color:var(--warn)} .st-wrap.st-done{color:var(--done)}
+.st-wrap select.st option{color:var(--fg);background:var(--surface)}
+.head-spacer{flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+.tag-rasd{color:var(--t-rasd);background:var(--t-rasd-bg)}
+.tag-tawajud{color:var(--t-taw);background:var(--t-taw-bg)}
+.tag-fawtara{color:var(--t-fat);background:var(--t-fat-bg)}
+.tag-cp{color:var(--t-cp);background:var(--t-cp-bg)}
+.tag-fix{color:var(--danger);background:var(--danger-soft)}
+.tag-general{color:var(--t-rasd);background:var(--t-rasd-bg)}
+.tag-newreq{color:var(--t-taw);background:var(--t-taw-bg)}
+.tag-review{color:var(--t-cp);background:var(--t-cp-bg)}
+.tag-check{color:var(--t-fat);background:var(--t-fat-bg)}
+.tag.tag-rasd,.tag.tag-tawajud,.tag.tag-fawtara,.tag.tag-cp{background:transparent;border-color:currentColor!important;border-radius:6px}
+.sys-head{--sc:var(--muted);display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 2px 6px;border-bottom:2px solid color-mix(in srgb,var(--sc) 35%,transparent);font-family:var(--f-display);font-weight:700;font-size:14px;color:var(--sc)}
+.sys-head::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--sc)}
+.sys-head .sys-count{margin-inline-start:auto;font-family:var(--f-body);font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.sys-fawtara{--sc:var(--t-fat)} .sys-fawtara-app{--sc:#0369A1} .sys-tawajud-app{--sc:#BE185D} .sys-tawajud{--sc:var(--t-taw)} .sys-rasd{--sc:var(--t-rasd)} .sys-cp{--sc:var(--t-cp)}
+.goal.has-sys{border-inline-start:7px solid var(--sc);padding-inline-start:8px}
+.goal.has-sys:not(.done){background:color-mix(in srgb,var(--sc) 7%,var(--surface))}
+.stop-card.has-sys{border-inline-start:7px solid var(--sc)}
+.goal.has-sys,.stop-card.has-sys{border-inline-start-color:var(--sc)!important}
+.sys-labels{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.sys-labels .sys-label{margin-bottom:0}
+.sys-label{display:inline-flex;align-items:center;gap:6px;width:fit-content;font-size:12px;font-weight:700;line-height:1;color:#fff;background:var(--sc);padding:5px 10px;border-radius:6px;margin-bottom:6px}
+.sys-label::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85}
+.sys-pick{border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer}
+.sys-pick.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.sys-pick.on::before{content:"✓ "}
+.add-goal select{height:36px;max-width:140px;border:1px solid var(--line);border-radius:8px;padding:0 6px;background:var(--surface-2);font-size:13px;font-family:inherit;color:inherit}
+.road-sign.sys-sign{background:var(--surface);color:var(--fg);border:2px solid var(--fg)}
+.pick-lab{flex-basis:100%;font-size:11px;font-weight:600;color:var(--muted)}
+.f-sep{width:1px;height:22px;background:var(--line);margin-inline:4px}
+.tag-add{background:none;border:1px dashed var(--line);color:var(--muted);font-size:11px;padding:3px 8px;border-radius:99px;opacity:0;transition:opacity .15s}
+.goal:hover .tag-add,.tag-add:focus-visible,.goal.no-tags .tag-add{opacity:1}
+.tag-pick{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;padding:7px;border-radius:8px;background:var(--surface-2)}
+.tag-pick button.tag{cursor:pointer;opacity:.45;border-color:currentColor;background:var(--surface)}
+.tag-pick button.tag.on{opacity:1}
+.tag-pick button.tag.on::before{content:"✓";margin-inline-end:4px}
+.tag.stage{background:var(--surface);border-color:var(--line);color:var(--fg);gap:5px}
+.tag.stage::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--stc,var(--muted))}
+.stage-analysis,.stage-design,.stage-dev,.stage-test{--stc:var(--warn)}
+.stage-analysis-done,.stage-design-done,.stage-both-done{--stc:var(--done)}
+.tag.wait{background:var(--warn-soft);color:var(--warn);border-radius:6px}
+.tag.wait b{font-weight:500;margin-inline-end:4px;opacity:.8}
+.tag.owner{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:700;gap:5px}
+.tag.owner::before{content:"";width:12px;height:12px;flex:0 0 12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4.5'/%3E%3Cpath d='M3 21c0-4.4 4-7.5 9-7.5s9 3.1 9 7.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4.5'/%3E%3Cpath d='M3 21c0-4.4 4-7.5 9-7.5s9 3.1 9 7.5z'/%3E%3C/svg%3E") center/contain no-repeat}
+.tag.owner b{font-weight:500;opacity:.8;margin-inline-end:2px}
+.tag-pick button.tag.stage,.tag-pick button.tag.wait{opacity:.6;border-color:var(--line)}
+.tag-pick button.tag.stage.on,.tag-pick button.tag.wait.on{opacity:1;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tag.rep{background:var(--surface-2);color:var(--fg);border-radius:6px}
+.tag.rep b{font-weight:600;color:var(--muted);margin-inline-end:4px}
+.tag-pick button.tag.rep{opacity:.6;border-color:var(--line)}
+.tag-pick button.tag.rep.on{opacity:1;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tag-pick button.tag.rep.on::before{content:"✓ "}
+.rep-row{display:flex;align-items:center;gap:8px;flex-basis:100%}
+.rep-row .owner-in{flex:1 1 0;width:0;min-width:0}
+.rep-lab{flex:0 0 84px;font-size:12px;font-weight:600;color:var(--muted)}
+.owner-in{flex:1 1 200px;min-width:0;font:inherit;font-size:12px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
+.owner-in:focus{outline:2px solid var(--accent);outline-offset:0}
+.tag-pick .done-btn{border:0;background:var(--accent);color:var(--surface);font-size:11px;font-weight:600;padding:4px 10px;border-radius:99px}
+.filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.f-break{flex-basis:100%;height:0}
+.filters button.tag.wait{border-radius:99px}
+.filters .f-n{margin-inline-start:6px;font-variant-numeric:tabular-nums}
+.filters .f-label{font-size:13px;color:var(--muted);margin-inline-end:2px}
+.filters button{cursor:pointer;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:500}
+.filters button.tag{font-size:13px;padding:5px 12px;border-color:transparent}
+.filters button[aria-pressed="true"]{box-shadow:0 0 0 2px currentColor inset;font-weight:700}
+.filters button.all[aria-pressed="true"]{background:var(--fg);color:var(--bg);box-shadow:none}
+.journey{background:linear-gradient(135deg,var(--accent-soft),var(--surface) 70%);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:14px}
+.j-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.j-msg{display:flex;flex-direction:column;gap:2px;min-width:0}
+.j-cheer{font-family:var(--f-display);font-size:18px;font-weight:700;color:var(--fg)}
+.j-sub{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.j-pct{font-family:var(--f-display);font-size:30px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+.j-pct small{font-size:15px;margin-inline-start:2px}
+.j-track{display:flex;gap:6px;align-items:stretch}
+.j-seg{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:4px;margin:-4px;border-radius:8px;text-align:right;color:inherit;font:inherit;cursor:pointer}
+.j-seg:hover{background:var(--surface-2)}
+.j-seg:hover .j-lab span:last-child{text-decoration:underline}
+.j-bar{position:relative;height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.j-bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:var(--accent);transition:width .6s ease}
+.j-seg.done .j-bar i{background:var(--done)}
+.j-seg .j-bar i{background:var(--pc,var(--accent))}
+.j-seg.done .j-bar i{background:var(--done)}
+.j-seg.progress .j-bar{box-shadow:0 0 0 2px var(--accent-soft)}
+.j-lab{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.j-dot{flex:none;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;background:var(--surface-2);color:var(--muted)}
+.j-seg.done .j-dot{background:var(--done);color:var(--surface)}
+.j-seg .j-dot{background:var(--pcs,var(--surface-2));color:var(--pc,var(--muted))}
+.j-seg.progress .j-dot{background:var(--pc,var(--accent));color:var(--surface)}
+.j-seg.progress .j-lab{color:var(--pc,var(--accent));font-weight:600}
+.j-seg.done .j-lab{color:var(--done)}
+@media (max-width:640px){.j-track{flex-wrap:wrap}.j-seg{flex:1 1 calc(33% - 6px)}}
+.tbar{display:flex;flex-direction:column;gap:5px;padding:9px 10px;border-radius:9px;background:var(--surface-2)}
+.tbar-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.tbar-row b{font-weight:600;color:var(--fg)}
+.tbar-row span{color:var(--muted)}
+.tbar-track{position:relative;height:6px;border-radius:99px;background:var(--line);overflow:visible}
+.tbar-track i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+.tbar-track em{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);transform:translate(50%,-50%);box-sizing:border-box}
+.tbar.over .tbar-track i{background:var(--done)}
+.tbar.over .tbar-track em{border-color:var(--done)}
+.tbar.late b{color:var(--warn)}
+.phase-dates{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:6px}
+.date-field{display:flex;flex-direction:column;gap:2px;min-width:0}
+.date-label{font-size:11px;color:var(--muted)}
+.date-input{height:30px;box-sizing:border-box;border:1px solid var(--line);border-radius:7px;padding:0 8px;background:var(--surface-2);font-size:13px;font-variant-numeric:tabular-nums;max-width:150px}
+.date-input:focus{border-color:var(--accent);background:var(--surface);outline:none}
+.date-val{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.date-span{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:3px 8px;margin-bottom:2px}
+.phase.is-done{border-color:color-mix(in srgb,var(--done) 35%,var(--line))}
+.phase.is-progress{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.phase-num-unused{flex:none;min-width:26px;height:26px;border-radius:7px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--f-display);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.phase-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.phase-name{font-family:var(--f-display);font-size:16px;font-weight:600}
+.phase-meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.icon-btn{flex:none;width:30px;height:30px;border-radius:7px;border:0;background:none;color:var(--muted);display:grid;place-items:center}
+.icon-btn:hover{background:var(--surface-2);color:var(--fg)}
+.icon-btn.del:hover{background:var(--danger-soft);color:var(--danger)}
+.phase-handle{cursor:grab;touch-action:none}
+.bar{height:4px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--done);border-radius:99px;transition:width .3s}
+
+.goals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-height:56px;border-radius:8px}
+.goals:empty::before{content:"لا توجد أهداف بعد. أضف هدفًا أو اسحبه هنا";display:grid;place-items:center;min-height:56px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:13px;text-align:center;padding:0 10px}
+.goal{display:flex;align-items:flex-start;gap:8px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.can-edit .goal{cursor:grab}
+.goal.done{background:var(--done-soft);border-color:color-mix(in srgb,var(--done) 25%,var(--line))}
+.goal-check{flex:none;width:18px;height:18px;margin-top:3px;accent-color:var(--done);cursor:pointer}
+.goal-mark{flex:none;width:22px;height:22px;margin-top:2px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1;color:transparent;transition:background .15s,border-color .15s}
+.can-edit .goal-mark:hover{border-color:var(--done);color:var(--done)}
+.goal.done .goal-mark{background:var(--done);border-color:var(--done);color:var(--surface)}
+.goal-mark:disabled{cursor:default}
+.phase-mark{flex:none;align-self:center;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--pc) 40%,var(--line));background:var(--surface);display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1;color:transparent;transition:background .15s,border-color .15s}
+.can-edit .phase-mark:hover{border-color:var(--done);color:var(--done)}
+.phase.is-done .phase-mark{background:var(--done);border-color:var(--done);color:var(--surface)}
+.phase-mark:disabled{cursor:default}
+.goal-body{flex:1;min-width:0}
+.goal-text{font-size:14px;width:100%}
+.goal .del{width:26px;height:26px;opacity:.6}
+.goal.section{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 2px 4px;margin-top:4px}
+.goal.section .goal-text{font-family:var(--f-display);font-weight:600;font-size:14px;color:var(--accent)}
+.goal:hover .del,.goal .del:focus-visible{opacity:1}
+.ghost{opacity:.45;background:var(--drop)}
+.chosen{box-shadow:0 6px 18px rgba(16,24,40,.16)}
+
+.confirm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--danger);background:var(--danger-soft);border-radius:8px;padding:6px 8px}
+.confirm button{border:0;border-radius:6px;padding:2px 10px;font-size:13px;font-weight:600}
+.confirm .yes{background:var(--danger);color:var(--surface)}
+.confirm.finish{color:var(--done);background:var(--done-soft)}
+.confirm.finish .yes{background:var(--done)}
+.confirm .no{background:var(--surface);color:var(--fg)}
+
+.add-goal{display:flex;gap:6px}
+.add-goal input{flex:1;min-width:0;height:36px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--surface-2);font-size:14px}
+.add-goal input:focus{border-color:var(--accent);background:var(--surface);outline:none}
+.add-goal button{height:36px;padding:0 12px;border-radius:8px;border:0;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:14px}
+
+.empty-board{grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:32px 20px;text-align:center;color:var(--muted)}
+.empty-board strong{display:block;color:var(--fg);font-family:var(--f-display);font-size:16px;margin-bottom:4px}
+.hint{font-size:12px;color:var(--muted)}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;font-size:13px;z-index:20}
+
+/* phase identity: each phase gets its own hue (--pc / --pcs) */
+.phase{--pc:var(--accent);--pcs:var(--accent-soft)}
+.phase-top{margin:-14px -14px 0;padding:14px 14px 12px;border-radius:12px 12px 0 0;background:var(--pcs);display:flex;flex-direction:column;gap:10px;border-bottom:1px solid color-mix(in srgb,var(--pc) 22%,transparent)}
+.phase-title-row{display:flex;align-items:flex-start;gap:12px}
+.phase-numeral{flex:none;width:48px;height:48px;border-radius:14px;background:var(--pc);color:var(--surface);display:grid;place-items:center;font-family:var(--f-display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.phase-kicker{font-size:12px;font-weight:600;color:var(--pc);letter-spacing:.02em}
+.phase .phase-name{font-size:18px;font-weight:700;line-height:1.4;color:var(--fg)}
+.phase .phase-tag{display:none}
+.phase .bar span{background:var(--pc)}
+.phase.is-done .bar span{background:var(--done)}
+
+/* view switch */
+.view-switch{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);gap:4px}
+.view-switch button{border:0;background:none;padding:7px 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.view-switch button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(5,23,58,.12)}
+
+/* roadmap view */
+.roadmap{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 18px 18px;overflow-x:auto;scrollbar-width:thin}
+.rm-track{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:14px;min-width:min-content}
+.rm-track::before{content:"";position:absolute;top:27px;inset-inline:40px;height:4px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 22px)}
+.rm-col{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;--pc:var(--accent);--pcs:var(--accent-soft)}
+.rm-node{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:var(--surface);border:4px solid var(--pc);color:var(--pc);display:grid;place-items:center;font-family:var(--f-display);font-size:22px;font-weight:700}
+.rm-col.done .rm-node{background:var(--pc);color:var(--surface)}
+.rm-col.progress .rm-node{box-shadow:0 0 0 6px var(--pcs)}
+.rm-col.progress .rm-node::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid var(--pc);opacity:.5;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:.6}100%{transform:scale(1.15);opacity:0}}
+.rm-card{width:100%;box-sizing:border-box;background:var(--pcs);border:1px solid color-mix(in srgb,var(--pc) 25%,transparent);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:right;cursor:pointer;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s}
+.rm-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(5,23,58,.12)}
+.rm-kicker{font-size:12px;font-weight:600;color:var(--pc)}
+.rm-name{font-family:var(--f-display);font-size:16px;font-weight:700;line-height:1.45;min-height:3em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rm-mid{display:flex;align-items:center;gap:12px}
+.rm-ring{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pc) calc(var(--v)*1%),color-mix(in srgb,var(--pc) 15%,var(--surface)) 0)}
+.rm-col.done .rm-ring{background:conic-gradient(var(--done) calc(var(--v)*1%),var(--done-soft) 0)}
+.rm-ring span{width:48px;height:48px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--f-display);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.rm-count{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rm-count b{font-size:15px;color:var(--fg)}
+.rm-tags{display:flex;flex-wrap:wrap;gap:4px}
+.rm-tags .tag b{margin-inline-start:4px;font-variant-numeric:tabular-nums}
+.rm-go{font-size:12px;font-weight:600;color:var(--pc)}
+.rm-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--muted)}
+.rm-legend span{display:inline-flex;align-items:center;gap:6px}
+.rm-legend i{width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);background:var(--surface)}
+.rm-legend i.d{background:var(--accent)}
+.rm-legend i.p{box-shadow:0 0 0 3px var(--accent-soft)}
+@media (max-width:640px){
+  .rm-track{grid-auto-flow:row;grid-auto-columns:auto;min-width:0}
+  .rm-track::before{top:0;bottom:0;inset-inline-start:27px;inset-inline-end:auto;width:4px;height:auto;background:repeating-linear-gradient(180deg,var(--line) 0 14px,transparent 14px 22px)}
+  .rm-col{flex-direction:row;align-items:flex-start}
+}
+
+/* roadmap v2: compact stepper + one phase in focus */
+.rm-step{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.rm-step .rm-node{width:50px;height:50px;font-size:19px;transition:transform .15s}
+.rm-step:hover .rm-node{transform:scale(1.06)}
+.rm-col.sel .rm-node{transform:scale(1.14);box-shadow:0 0 0 6px var(--pcs),0 6px 16px rgba(5,23,58,.18)}
+.rm-step-name{font-size:12px;line-height:1.4;color:var(--muted);max-width:170px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rm-col.sel .rm-step-name{color:var(--fg);font-weight:600}
+.rm-step-pct{font-size:11px;font-weight:700;color:var(--pc);font-variant-numeric:tabular-nums}
+.rm-track::before{top:23px}
+.spot{margin-top:22px;border-radius:16px;background:var(--pcs);border:1px solid color-mix(in srgb,var(--pc) 25%,transparent);padding:20px;display:flex;flex-direction:column;gap:18px;--pc:var(--accent);--pcs:var(--accent-soft)}
+.spot-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.spot-num{flex:none;width:64px;height:64px;border-radius:18px;background:var(--pc);color:var(--surface);display:grid;place-items:center;font-family:var(--f-display);font-size:32px;font-weight:700}
+.spot-title{flex:1;min-width:220px;display:flex;flex-direction:column;gap:4px}
+.spot-title h2{margin:0;font-family:var(--f-display);font-size:clamp(19px,2.4vw,24px);font-weight:700;line-height:1.35;text-wrap:balance}
+.spot-stats{display:flex;align-items:center;gap:14px}
+.spot-nav{display:flex;gap:8px}
+.spot-goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.spot-sec{grid-column:1/-1;font-family:var(--f-display);font-size:15px;font-weight:700;color:var(--pc);padding-top:8px;border-bottom:1px solid color-mix(in srgb,var(--pc) 30%,transparent);padding-bottom:6px}
+.g-tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.g-tile.done{border-color:color-mix(in srgb,var(--done) 35%,var(--line))}
+.g-tile-top{display:flex;gap:10px;align-items:flex-start}
+.g-mark{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--surface);margin-top:1px}
+.g-tile.done .g-mark{background:var(--done);border-color:var(--done)}
+.g-text{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.spot-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}
+@media (max-width:640px){.spot{padding:14px}.spot-num{width:52px;height:52px;font-size:26px}}
+
+/* winding road */
+.road{position:relative;padding:8px 0 4px}
+.road svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.road-row{position:relative;z-index:1;display:grid;grid-template-columns:26% 1fr 26%;min-height:112px;align-items:center}
+.road-end{position:relative;z-index:1;display:flex;justify-content:center;padding:6px 0}
+.road-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;background:var(--surface);border:2px solid var(--pc);color:var(--pc);font-family:var(--f-display);font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(5,23,58,.1)}
+.road-pill.finish{background:var(--pc);color:var(--surface)}
+.stop-node{position:absolute;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--surface);border:4px solid var(--pc);display:grid;place-items:center;font-size:16px;font-weight:700;color:var(--pc);box-sizing:border-box}
+.stop-node.done{background:var(--pc);color:var(--surface)}
+.stop-node.here{box-shadow:0 0 0 6px var(--pcs)}
+.stop-node.here::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid var(--pc);animation:pulse 2s ease-out infinite}
+.stop-here{position:absolute;top:calc(50% - 46px);transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--surface);background:var(--pc);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.stop-card{direction:rtl;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0;box-shadow:0 2px 8px rgba(5,23,58,.06)}
+.stop-card.done{border-color:color-mix(in srgb,var(--pc) 35%,var(--line))}
+.stop-card .g-text{font-size:13.5px}
+.stop-card.done .g-text{color:var(--muted)}
+.road-sign{position:absolute;top:50%;transform:translate(-50%,-50%);direction:rtl;background:var(--fg);color:var(--bg);font-family:var(--f-display);font-size:13px;font-weight:700;padding:6px 14px;border-radius:8px;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.road-sign::after{content:"";position:absolute;left:50%;bottom:-14px;width:3px;height:14px;background:var(--fg);transform:translateX(-50%)}
+@media (max-width:640px){
+  .road-row{grid-template-columns:1fr 64px;min-height:96px}
+  .road-row .stop-card{grid-column:1 !important}
+  .road-end{justify-content:flex-end;padding-right:0}
+  .road-sign{max-width:70%;left:auto!important;right:0;transform:translateY(-50%)}
+  .stop-node,.stop-here{left:calc(100% - 32px)!important}
+}
+
+/* zoom & present */
+.zoom-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 8px}
+.zoom-grp{display:flex;align-items:center;gap:4px}
+.zoom-bar button{height:34px;min-width:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.zoom-bar button:hover{border-color:var(--pc);color:var(--pc)}
+.zoom-val{min-width:52px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.zoom-hint{font-size:12px;color:var(--muted)}
+.road-view{position:relative;overflow:hidden;transition:height .2s}
+.road-view .road{transform-origin:top center;transition:transform .2s}
+.spot:fullscreen{overflow:auto;padding:28px 40px;background:var(--pcs);border-radius:0}
+.spot:fullscreen .spot-foot{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="band" dir="rtl"><div class="band-in"><img class="logo" alt="رصد" width="134" height="51" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIYAAAAzCAYAAABSfnBXAAAGNElEQVR42u2ca2xURRTHf5XKw5ggTbQkVNuABC0WiwZrAOuXEpCoaIhGUluD0OIjRIgvTEENEYFAJBohlodpUaNGMYLBEvuB1IoPbKVW2yJqUUEjAmn8YJqKcv1wZ2V2uLv3sXO3d7fzTzaZM3fmzOP+58yZx90cy7IwSAnFQJcI5wN/ZEOjLjDvNWWskcJPZkujDDFSx0gpfLEhhkFWwxDDwBDDQC8xaoHPgeeAcabLDDEAZgD1QBlQBxwHLOAm03VDmxizE8R/DNwfoXZMBO4CKoGSFHW1CPJbwK0RamMlsB7YBbQDbcBmYD6Qp6mMImAvUIFlWW6/ZCj2kD+MX55lWXssd1QF0C3jkIf0TVL6eo1tLFB0e0GTZVmTApY3S9LT7cXHyBG/ModnXZqYuloapUUeRvRp4DYPencCx1Ko17BBsAy3i344BszxmXcOcFjkL/aRbwXwkSRX+VmVHBQEUTFVQ2esksINSaY1CyhPQNAOoM/hWYHIlwloAna7pBkAvgF6XdJ1AZ0eymwG1kry1UB7kOXq04q8SXPnOO0ePg/sU+JeBAoFWa8RBM0TcqmDjqiTw0pgITYKcscs90hgCjBBipuujPgYSlzafQaokOR8YXEIMheNcZjbUp1PZbQpzxodysv3qPd3Jd8Sn3XpTIOPkafRP8KyrOUJ9MlprnJ7h0EsRl/II+esPNcB1ZLcKUbICY+6xiryKxG0FKcVuVq08bWA+jaJ/F9IcTVSeD7QI8knnVyEoDufYZIjVqfLhPMoL5GvDaDvKUWuihApBhS5LAVCqLgRuFdMO9tF3AbgXSnNp6Kf0UWM42noNNkqHAFuDqhnnYO/EgVsBoYrTt9BzWW8IRxVgJ+Ax6RnO8QGJjqJ8UvInbZMkSdp1F0QAVLkAw9J8oL/nT79KBIOaKEUtwVYnMrOZyL0h9hpw5SVTokGnR0R8yv2S+GfgbdCKqccOKrE1QEPe53PgyytwkKpYu6+1aDz+wiRokBMG7JfEZbVbVHiFnmdSoMSIydNnbhYk57hESJGnRT+wccKyw/2OOwvzQNeleSKZApyI2gxYlioUdfYCBHjAWXzygmV2AdlQfyOPuAShymlVYSvENNXP3BRJlqMBo26yogm6hNYydfFXsMMH7rGiwGrkmKKRIqYTwMwKtN8DICXyU7ke0izXQp/gn2o5obZwI8O8ROk5aoT8nQTI2ws1ahLbfybg9iuKz2mmyeFd2PfokuEFZx/jhQjodtBW2EmEWNAs76Virw6IsQ46eI8blOmnFUO6fYSfzIqT/VePnwanUk+Ro9mfcsV+fAgEuOsl5ciUAv8pRB6qySfAeY6DCo/72ZMpk0luvCvIs8c5Pp0+1xCq5eva7C3zS2HFeUR4j9+8oLvMs35TBUTRR3l9r0PHBjkerX7TP+nA5mnOaRrIdixQbfbPkatTxOk3qJaorHzSgPqmyTqdb3Ds17gzggOgNHi5SfDAewT4rUJnm9zcU5leO8DK/vRnMKloTAu6vRK6R/1Ua+vHdq2wWfbWqW8PcnSZruPUQ3M0uij6MB6KbzRRz71LsoTwOM+y56pLHOTbnB9mWVk6MS+A5nKLagYwvivi/rA5t1u0wJgMvalGz9YpshJLx3nAjdgkGgJ+WtI5ezk3JXF93z6d0GP6OVDNdedZfNRczzUTy/3h1TOfYrcnObV0FJDDH9YpMhNIZb1iBSuAB4MqZwXgOsk+W4vmQwx4nGHIp8KsayXgK8keQvwjOYyGonf+X0beMcQwx/UkfRZGspU91yeRc+NtTyxB1OtxN/jVYEhho1xYjTJWJimslXHc7J4qUH/6G0r53+r8ptPB9cQA3uXVf0c4ihJzhFCIsc/Stw6QZA24BYPlmeXSF+jPNtBgD+8yR3ChJiLfWzthKmDUJ8LxWqlweGlfyjJ/djfiIwHRrjonB50ShzKFiMRKabhfn4RFhqF9ViTJM0o7FvmI1z8pZxU/CQzlZzDPtGZbRGoy0pRl3K830/5APt+Z47XlYeZSpxxqViedkSEDE5oJf4PUPKFtbhcrF4OhVXwUCbGKeIv3mYCThDOdyhmKjEwxDAwxDAwxDAwxMgQyLe8/jbEMIhB/jCoIVsa9R+V00eua147HQAAAABJRU5ErkJggg=="><span class="band-sub">منظومة رصد السحابية</span><div class="band-auth" id="band-auth" hidden><span class="role-badge" id="role-badge"></span><span class="role-badge" id="draft-badge" hidden style="background:#FBBF24;color:#05173A;border-color:#FBBF24">تعديلات غير منشورة</span><button type="button" class="band-btn" id="export-btn" hidden>تصدير data.json</button><button type="button" class="band-btn" id="codes-btn" hidden>تغيير الرموز</button><button type="button" class="band-btn" id="logout-btn">خروج</button></div></div></header>
+<div class="login" id="login" role="dialog" aria-modal="true" aria-labelledby="login-title" dir="rtl"><form class="login-card" id="login-form" autocomplete="off"><h1 id="login-title">خطة المشروع</h1><p>منظومة رصد السحابية · أدخل رمز الدخول</p><input id="login-code" type="password" inputmode="text" aria-label="رمز الدخول" placeholder="الرمز" required><div class="login-err" id="login-err" role="alert"></div><button type="submit" id="login-go">دخول</button></form></div>
+<div class="codes-dlg" id="codes-dlg" hidden dir="rtl"><form class="codes-card" id="codes-form" role="dialog" aria-modal="true" aria-labelledby="codes-title"><h2 id="codes-title">تغيير رموز الدخول</h2><label>رمز الضيف الجديد (عرض فقط)<input id="code-guest" type="text" autocomplete="off" placeholder="اتركه فاضي إذا ما تبي تغيّره"></label><label>رمز المدير الجديد (جميع الصلاحيات)<input id="code-admin" type="text" autocomplete="off" placeholder="اتركه فاضي إذا ما تبي تغيّره"></label><p class="codes-note">6 خانات على الأقل. بعد التغيير يُطلب من الكل إدخال الرمز الجديد.</p><div class="login-err" id="codes-err" role="alert"></div><div class="row"><button type="button" id="codes-cancel">إلغاء</button><button type="submit" class="pri">حفظ</button></div></form></div>
+<div class="wrap" dir="rtl" id="app">
+  <div class="top">
+    <div class="top-text">
+      <span class="eyebrow">خطة المشروع · المراحل والأهداف</span>
+      <h1 id="title-slot"><span>خطة المشروع</span></h1>
+      <span class="summary" id="summary">جارٍ تحميل الخطة…</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <div class="view-switch" role="group" aria-label="طريقة العرض">
+        <button type="button" id="view-board" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>الأهداف</button>
+        <button type="button" id="view-map" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h2M14.5 12h2"/></svg>خارطة الطريق</button>
+      </div>
+      <button class="btn btn-primary" id="add-phase" type="button" hidden>+ إضافة مرحلة</button>
+    </div>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="تصفية حسب النظام"></div>
+  <section class="journey" id="journey" aria-label="مسار الخطة" hidden></section>
+  <div class="status" id="status" role="status"></div>
+  <section class="roadmap" id="roadmap" aria-label="خارطة الطريق" hidden></section>
+  <div class="board-nav" id="board-nav"><span class="lab">اسحب أفقيًا أو استخدم الأسهم للتنقل بين المراحل</span><button type="button" class="nav-btn" id="nav-prev" aria-label="المرحلة السابقة">→</button><button type="button" class="nav-btn" id="nav-next" aria-label="المرحلة التالية">←</button></div>
+  <div class="board" id="board">
+    <div class="empty-board"><strong>المراحل تظهر هنا</strong>كل مرحلة فيها أهدافها، وتقدر تسحب الأهداف لترتيبها أو نقلها بين المراحل.</div>
+  </div>
+  <p class="hint" id="hint" hidden>اضغط على اسم المرحلة أو الهدف لتعديله · اسحب الهدف لتغيير ترتيبه أو نقله لمرحلة ثانية · اسحب ⋮⋮ لترتيب المراحل · غيّر حالة المرحلة من القائمة بجانب رقمها · اكتب ## قبل النص لإضافة عنوان فرعي</p>
+</div>
+
+<script>
+(function(){
+  // نسخة GitHub Pages: البيانات من data.json، وتعديلات المدير محلية حتى يصدّرها ويرفعها
+  var STORE = null, BASE = '', DKEY = 'rasd-plan-draft', dirty = false;
+  var docL = {}, colL = {};
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function norm(d){
+    var st = { meta: {}, phases: {}, goals: {} };
+    if (d.meta) Object.keys(d.meta).forEach(function(k){ st.meta[k] = d.meta[k]; });
+    if (d.title && !st.meta.plan) st.meta.plan = { title: d.title };
+    ['phases','goals'].forEach(function(c){
+      var v = d[c] || {};
+      if (Array.isArray(v)) v.forEach(function(x){ var o = Object.assign({}, x); var id = o.id; delete o.id; st[c][id] = o; });
+      else Object.keys(v).forEach(function(id){ st[c][id] = v[id]; });
+    });
+    return st;
+  }
+  var ready = fetch('data.json', { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); }).then(function(d){
+    BASE = String(d.exportedAt || '');
+    STORE = norm(d);
+    try { var dr = JSON.parse(localStorage.getItem(DKEY) || 'null'); if (dr && dr.base === BASE && dr.store) { STORE = dr.store; dirty = true; } else localStorage.removeItem(DKEY); } catch(e){}
+  });
+  function split(p){ var i = p.indexOf('/'); return [p.slice(0,i), p.slice(i+1)]; }
+  function dsnap(p){ var a = split(p), v = STORE[a[0]] && STORE[a[0]][a[1]]; return { id: a[1], exists: !!v, data: function(){ return v ? clone(v) : undefined; } }; }
+  function csnap(c){ var m = STORE[c] || {}; return { metadata: { fromCache: false }, docs: Object.keys(m).map(function(id){ return { id: id, exists: true, data: function(){ return clone(m[id]); } }; }) }; }
+  function emit(p){
+    var c = split(p)[0];
+    (docL[p] || []).forEach(function(cb){ setTimeout(function(){ cb(dsnap(p)); }, 0); });
+    (colL[c] || []).forEach(function(cb){ setTimeout(function(){ cb(csnap(c)); }, 0); });
+  }
+  function changed(p){
+    dirty = true;
+    try { localStorage.setItem(DKEY, JSON.stringify({ base: BASE, store: STORE })); } catch(e){}
+    emit(p); if (window.__planDirty) window.__planDirty();
+  }
+  function ref(p){
+    var a = split(p);
+    return {
+      id: a[1],
+      onSnapshot: function(cb, err){ ready.then(function(){ (docL[p] = docL[p] || []).push(cb); cb(dsnap(p)); }, function(e){ err && err(e); }); return function(){}; },
+      update: function(patch){ return ready.then(function(){ var m = STORE[a[0]] = STORE[a[0]] || {}; if (!m[a[1]]) throw { code: 'not_found' }; Object.assign(m[a[1]], clone(patch)); changed(p); }); },
+      set: function(v){ return ready.then(function(){ var m = STORE[a[0]] = STORE[a[0]] || {}; m[a[1]] = clone(v); changed(p); }); },
+      delete: function(){ return ready.then(function(){ var m = STORE[a[0]] || {}; delete m[a[1]]; changed(p); }); }
+    };
+  }
+  function rid(){ var s = ''; var ch = 'abcdefghijklmnopqrstuvwxyz0123456789'; for (var i = 0; i < 20; i++) s += ch[Math.floor(Math.random() * ch.length)]; return s; }
+  var db = {
+    doc: function(p){ return ref(p); },
+    collection: function(c){ return {
+      onSnapshot: function(cb, err){ ready.then(function(){ (colL[c] = colL[c] || []).push(cb); cb(csnap(c)); }, function(e){ err && err(e); }); return function(){}; },
+      doc: function(id){ return ref(c + '/' + (id || rid())); }
+    }; }
+  };
+  function save(name, blob){ var a = document.createElement('a'); var u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }
+  var dl = { save: function(o){ save(o.filename, o.data); return Promise.resolve({ status: 'saved' }); } };
+  window.__planExport = function(){
+    if (!STORE) return;
+    var out = { exportedAt: new Date().toISOString(), meta: STORE.meta, phases: STORE.phases, goals: STORE.goals };
+    save('data.json', new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
+  };
+  window.__planDirty = function(){ var b = document.getElementById('draft-badge'); var e = document.getElementById('export-btn'); if (b) b.hidden = !(dirty && e && !e.hidden); };
+  window.addEventListener('beforeunload', function(){});
+  window.claude = { use: function(n){ return Promise.resolve(n === 'db' ? db : n === 'user' ? { can: function(){ return Promise.resolve(true); } } : n === 'downloads' ? dl : null); } };
+  ready.catch(function(){ setTimeout(function(){ var st = document.getElementById('status'); if (st) { st.textContent = 'تعذّر تحميل data.json. افتح الصفحة من رابط GitHub Pages وليس من الملف مباشرة.'; } }, 600); });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script>
+(function(){
+  const $ = (s, r=document) => r.querySelector(s);
+  const app = $('#app'), board = $('#board'), statusEl = $('#status');
+  const state = { title: 'خطة المشروع', phases: new Map(), goals: new Map() };
+  let db = null, canWrite = false, dragging = false, editing = false, pending = false;
+  const SYSTEMS = [{id:'fawtara',label:'رصد الفوترة'},{id:'fawtara-app',label:'تطبيق رصد الفوترة'},{id:'tawajud',label:'رصد التواجد'},{id:'tawajud-app',label:'تطبيق رصد التواجد'},{id:'rasd',label:'منظومة رصد'},{id:'cp',label:'لوحة التحكم - إدارة الاشتراكات'}];
+  const SYS_LABEL = Object.fromEntries(SYSTEMS.map(t=>[t.id,t.label]));
+  const legacySys = g => { if (g.sys !== undefined && g.sys !== null) return SYS_LABEL[g.sys] ? g.sys : ''; return (g.tags||[]).find(t=>SYS_LABEL[t]) || ''; };
+  const sysList = g => { if (!g || g.kind==='syshead') return []; if (Array.isArray(g.systems)) return g.systems.filter((x,i,a)=>SYS_LABEL[x] && a.indexOf(x)===i); const one = legacySys(g); return one ? [one] : []; };
+  const sysOf = g => sysList(g)[0] || '';
+  function sysLabels(g){ const w=document.createElement('div'); w.className='sys-labels'; sysList(g).forEach(x=>{ const sl=document.createElement('span'); sl.className='sys-label sys-'+x; sl.textContent=SYS_LABEL[x]; w.append(sl); }); return w; }
+  function sysGroups(goals){
+    return [{sys:'', head:false, goals}];
+    return [...SYSTEMS.map(x=>x.id), ''].map(id=>({sys:id, head:true, goals:goals.filter(g=>sysOf(g)===id)})).filter(x=>x.goals.length);
+  }
+  function flatSys(goals){ const out=[]; sysGroups(goals).forEach(gr=>{ if (gr.head) out.push({id:'sys-'+(gr.sys||'none'), kind:'syshead', sys:gr.sys, text: SYS_LABEL[gr.sys] || 'غير مصنّف', count: gr.goals.filter(g=>g.kind!=='section').length, doneN: gr.goals.filter(g=>g.kind!=='section' && g.done).length}); out.push(...gr.goals); }); return out; }
+  let lastSys = '';
+  try { lastSys = localStorage.getItem('plan-last-sys') || ''; } catch(e){}
+  if (!SYS_LABEL[lastSys]) lastSys = '';
+  const TAGS = [{id:'newreq',label:'متطلب جديد'},{id:'general',label:'تحسين'},{id:'fix',label:'حل مشكلة'},{id:'review',label:'ملاحظات المراجعة'},{id:'check',label:'فحص المتطلب'}];
+  const TAG_LABEL = Object.fromEntries(TAGS.map(t=>[t.id,t.label]));
+  const STAGES = [{id:'todo',label:'لم يبدأ'},{id:'analysis',label:'قيد التحليل'},{id:'analysis-done',label:'منتهي تحليل'},{id:'design',label:'قيد التصميم'},{id:'design-done',label:'منتهي تصميم'},{id:'both-done',label:'منتهي تصميم وتحليل'},{id:'dev',label:'قيد التطوير'},{id:'test',label:'قيد الاختبار'}];
+  const STAGE_LABEL = Object.fromEntries(STAGES.map(t=>[t.id,t.label]));
+  const WAITS = [{id:'ba',label:'تحليل'},{id:'ux',label:'تصميم'},{id:'sol',label:'حلول'},{id:'dev',label:'تطوير'},{id:'mobile',label:'تطوير الجوال'},{id:'mgmt',label:'الإدارة'},{id:'client',label:'العميل'},{id:'mkt',label:'التسويق'}];
+  const WAIT_LABEL = Object.fromEntries(WAITS.map(t=>[t.id,t.label]));
+  const REP_TEAMS = [{id:'ba',label:'التحليل'},{id:'ux',label:'التصميم'},{id:'sol',label:'الحلول'},{id:'dev',label:'التطوير'},{id:'qa',label:'الجودة'},{id:'mobile',label:'تطوير التطبيق'}];
+  const REP_LABEL = Object.fromEntries(REP_TEAMS.map(t=>[t.id,t.label]));
+  const repsOf = g => {
+    if (g && g.repsSet) return Array.isArray(g.repList) ? REP_TEAMS.map(t => g.repList.find(r => r && r.t === t.id)).filter(Boolean).map(r => ({team:r.t, name: typeof r.n==='string' ? r.n.trim() : ''})) : [];
+    if (g && g.reps && typeof g.reps === 'object' && !Array.isArray(g.reps)) return REP_TEAMS.filter(t => Object.prototype.hasOwnProperty.call(g.reps, t.id)).map(t => ({team:t.id, name: typeof g.reps[t.id]==='string' ? g.reps[t.id].trim() : ''}));
+    if (g && Array.isArray(g.teams)) return REP_TEAMS.filter(t => g.teams.includes(t.id)).map(t => ({team:t.id, name:''}));
+    return [];
+  };
+  const repsObj = g => Object.fromEntries(repsOf(g).map(r=>[r.team, r.name]));
+  const repsPatch = o => ({repsSet: true, repList: REP_TEAMS.filter(t => Object.prototype.hasOwnProperty.call(o, t.id)).map(t => ({t: t.id, n: o[t.id] || ''}))});
+  const waitOf = g => (g && WAIT_LABEL[g.waiting]) ? g.waiting : '';
+  let filterWait = '';
+  try { filterWait = localStorage.getItem('plan-filter-wait') || ''; } catch(e){}
+  if (!WAIT_LABEL[filterWait]) filterWait = '';
+  let focusPhase = '';
+  try { focusPhase = localStorage.getItem('plan-focus-phase') || ''; } catch(e){}
+  const passes = g => (!filterTag || (g.tags||[]).includes(filterTag)) && (!filterWait || waitOf(g)===filterWait);
+  const anyFilter = () => !!(filterTag || filterWait);
+  const stageOf = g => (g && STAGE_LABEL[g.stage]) ? g.stage : '';
+  const ownerOf = g => (g && typeof g.owner === 'string') ? g.owner.trim() : '';
+  function metaChips(g){
+    const out = [];
+    const st = stageOf(g); if (st){ const c=document.createElement('span'); c.className='tag stage stage-'+st; c.textContent=STAGE_LABEL[st]; out.push(c); }
+    const wt = waitOf(g); if (wt){ const c=document.createElement('span'); c.className='tag wait'; const b=document.createElement('b'); b.textContent='بانتظار:'; c.append(b, document.createTextNode(WAIT_LABEL[wt])); out.push(c); }
+    const ow = ownerOf(g); if (ow){ const c=document.createElement('span'); c.className='tag owner'; const b=document.createElement('b'); b.textContent='المسؤول:'; c.append(b, document.createTextNode(ow)); out.push(c); }
+    repsOf(g).forEach(r => { const c=document.createElement('span'); c.className='tag rep'; const b=document.createElement('b'); b.textContent=REP_LABEL[r.team] + (r.name ? ':' : ''); c.append(b); if (r.name) c.append(document.createTextNode(r.name)); out.push(c); });
+    return out;
+  }
+  const hasMeta = g => !!(stageOf(g) || waitOf(g) || ownerOf(g) || repsOf(g).length);
+  let pickerId = null, filterTag = '';
+  try { filterTag = localStorage.getItem('plan-filter') || ''; } catch(e){}
+  if (!TAG_LABEL[filterTag]) filterTag = '';
+  function renderFilters(){
+    const f = document.getElementById('filters'); f.innerHTML = '';
+    const pl = document.createElement('label'); pl.className='f-label'; pl.textContent='المرحلة:'; pl.htmlFor='focus-phase'; f.append(pl);
+    const ps = document.createElement('select'); ps.id='focus-phase'; ps.className='f-select';
+    const o0 = document.createElement('option'); o0.value=''; o0.textContent='كل المراحل'; ps.append(o0);
+    sortedPhases().forEach((p,i) => { const o=document.createElement('option'); o.value=p.id; o.textContent='المرحلة ' + i + ' · ' + (p.name || ''); if (p.id===focusPhase) o.selected=true; ps.append(o); });
+    ps.onchange = () => { focusPhase = ps.value; try{localStorage.setItem('plan-focus-phase', focusPhase);}catch(e){} render(); };
+    f.append(ps);
+    const br0 = document.createElement('span'); br0.className='f-break'; br0.setAttribute('aria-hidden','true'); f.append(br0);
+    const lab = document.createElement('span'); lab.className='f-label'; lab.textContent='عرض:';
+    f.append(lab);
+    const mk = (id, text, cls) => { const b=document.createElement('button'); b.type='button'; b.className=cls; b.textContent=text; b.setAttribute('aria-pressed', String(filterTag===id));
+      b.onclick=()=>{ filterTag=id; try{localStorage.setItem('plan-filter', id);}catch(e){} render(); }; f.append(b); };
+    mk('', 'الكل', 'all');
+    TAGS.forEach((t,i) => { if (i>0 && !!TAGS[i-1].sys !== !!t.sys){ const sp=document.createElement('span'); sp.className='f-sep'; sp.setAttribute('aria-hidden','true'); f.append(sp); } mk(t.id, t.label, 'tag tag-'+t.id); });
+    const br = document.createElement('span'); br.className='f-break'; br.setAttribute('aria-hidden','true'); f.append(br);
+    const wl = document.createElement('span'); wl.className='f-label'; wl.textContent='بانتظار:'; f.append(wl);
+    const counts = {}; state.goals.forEach(g => { const w = waitOf(g); if (w && g.kind!=='section' && !g.done) counts[w] = (counts[w]||0) + 1; });
+    const mw = (id, text, cls) => { const b=document.createElement('button'); b.type='button'; b.className=cls; b.setAttribute('aria-pressed', String(filterWait===id));
+      b.textContent = text; if (id && counts[id]){ const n=document.createElement('b'); n.className='f-n'; n.textContent=counts[id]; b.append(n); }
+      b.onclick=()=>{ filterWait=id; try{localStorage.setItem('plan-filter-wait', id);}catch(e){} render(); }; f.append(b); };
+    mw('', 'الكل', 'all');
+    WAITS.forEach(t => mw(t.id, t.label, 'tag wait'));
+  }
+  function sysPicker(g, pk){
+    const lb=document.createElement('span'); lb.className='pick-lab'; lb.textContent='النظام (تقدر تختار أكثر من نظام)'; pk.append(lb);
+    const cur = sysList(g);
+    [...SYSTEMS, {id:'', label:'بدون'}].forEach(x => { const b=document.createElement('button'); b.type='button'; const on = x.id ? cur.includes(x.id) : !cur.length;
+      b.className='sys-pick'+(on?' on':''); b.textContent=x.label; b.setAttribute('aria-pressed', String(on));
+      b.onclick=()=>{
+        const now = sysList(state.goals.get(g.id)); let next;
+        if (!x.id) next = []; else { next = now.includes(x.id) ? now.filter(y=>y!==x.id) : [...now, x.id]; lastSys = x.id; try{localStorage.setItem('plan-last-sys', x.id);}catch(e){} }
+        next = SYSTEMS.map(y=>y.id).filter(y=>next.includes(y));
+        const patch = {systems: next, sys: next[0] || ''};
+        Object.assign(state.goals.get(g.id), patch); render(); write(()=>db.doc('goals/'+g.id).update(patch)); };
+      pk.append(b); });
+  }
+  function tagsBlock(g){
+    const wrap = document.createElement('div');
+    if (g.kind==='section') return wrap;
+    const tags = Array.isArray(g.tags) ? g.tags.filter(t=>TAG_LABEL[t]) : [];
+    const row = document.createElement('div'); row.className='tags';
+    tags.forEach(t => { const c=document.createElement('span'); c.className='tag tag-'+t; c.textContent=TAG_LABEL[t]; row.append(c); });
+    metaChips(g).forEach(c => row.append(c));
+    if (canWrite && pickerId !== g.id){
+      const add=document.createElement('button'); add.type='button'; add.className='tag-add'; add.textContent = (tags.length || sysOf(g) || hasMeta(g)) ? 'تفاصيل الهدف' : '+ تفاصيل الهدف';
+      add.onclick=()=>{ pickerId=g.id; render(); }; row.append(add);
+    }
+    if (row.children.length) wrap.append(row);
+    if (canWrite && pickerId === g.id){
+      const pk=document.createElement('div'); pk.className='tag-pick filtered';
+      sysPicker(g, pk);
+      TAGS.forEach((t,i) => { if (i===0){ const lb=document.createElement('span'); lb.className='pick-lab'; lb.textContent = 'نوع المتطلب'; pk.append(lb); }
+        const b=document.createElement('button'); b.type='button'; const on=tags.includes(t.id);
+        b.className='tag tag-'+t.id+(on?' on':''); b.textContent=t.label; b.setAttribute('aria-pressed', String(on));
+        b.onclick=()=>{ const cur=new Set(state.goals.get(g.id).tags||[]); on?cur.delete(t.id):cur.add(t.id); const arr=TAGS.map(x=>x.id).filter(x=>cur.has(x)); state.goals.get(g.id).tags=arr; render(); write(()=>db.doc('goals/'+g.id).update({tags:arr})); };
+        pk.append(b); });
+      const upd = (patch) => { Object.assign(state.goals.get(g.id), patch); render(); write(()=>db.doc('goals/'+g.id).update(patch)); };
+      const l1=document.createElement('span'); l1.className='pick-lab'; l1.textContent='حالة المتطلب'; pk.append(l1);
+      const curSt = stageOf(g);
+      [...STAGES, {id:'', label:'بدون'}].forEach(x => { const b=document.createElement('button'); b.type='button'; const on = curSt===x.id;
+        b.className = x.id ? 'tag stage stage-'+x.id+(on?' on':'') : 'sys-pick'+(on?' on':''); b.textContent=x.label; b.setAttribute('aria-pressed', String(on));
+        b.onclick=()=>upd({stage:x.id}); pk.append(b); });
+      const l2=document.createElement('span'); l2.className='pick-lab'; l2.textContent='بانتظار (مين ماسك الهدف الحين)'; pk.append(l2);
+      const curW = waitOf(g);
+      [...WAITS, {id:'', label:'بدون'}].forEach(t => { const b=document.createElement('button'); b.type='button'; const on = curW===t.id;
+        b.className = t.id ? 'tag wait'+(on?' on':'') : 'sys-pick'+(on?' on':''); b.textContent=t.label; b.setAttribute('aria-pressed', String(on));
+        b.onclick=()=>upd({waiting:t.id}); pk.append(b); });
+      const l3=document.createElement('label'); l3.className='pick-lab'; l3.textContent='المسؤول (Owner)'; l3.htmlFor='owner-'+g.id; pk.append(l3);
+      const oi=document.createElement('input'); oi.type='text'; oi.className='owner-in'; oi.id='owner-'+g.id; oi.placeholder='اكتب اسم المسؤول عن الهدف'; oi.value=ownerOf(g); oi.maxLength=80;
+      const saveOwner=()=>{ const v=oi.value.trim(); if (v===ownerOf(state.goals.get(g.id)||{})) return; upd({owner:v}); };
+      oi.addEventListener('change', saveOwner);
+      oi.addEventListener('keydown', e=>{ if (e.key==='Enter'){ e.preventDefault(); oi.blur(); } });
+      pk.append(oi);
+      const l4=document.createElement('span'); l4.className='pick-lab'; l4.textContent='الفرق المعنية وممثل كل فريق'; pk.append(l4);
+      const curR = repsObj(g);
+      REP_TEAMS.forEach(t => { const b=document.createElement('button'); b.type='button'; const on = Object.prototype.hasOwnProperty.call(curR, t.id);
+        b.className='tag rep'+(on?' on':''); b.textContent=t.label; b.setAttribute('aria-pressed', String(on));
+        b.onclick=()=>{ const o = repsObj(state.goals.get(g.id)); if (on) delete o[t.id]; else o[t.id] = ''; upd(repsPatch(o)); }; pk.append(b); });
+      const repInputs = [];
+      REP_TEAMS.filter(t => Object.prototype.hasOwnProperty.call(curR, t.id)).forEach(t => {
+        const row=document.createElement('div'); row.className='rep-row';
+        const lb=document.createElement('label'); lb.className='rep-lab'; lb.textContent=t.label; lb.htmlFor='rep-'+g.id+'-'+t.id;
+        const ri=document.createElement('input'); ri.type='text'; ri.className='owner-in'; ri.id='rep-'+g.id+'-'+t.id; ri.placeholder='اسم ممثل '+t.label; ri.value=curR[t.id]||''; ri.maxLength=80;
+        const save=()=>{ const o = repsObj(state.goals.get(g.id)); const v=ri.value.trim(); if ((o[t.id]||'')===v) return; o[t.id]=v; upd(repsPatch(o)); };
+        ri.addEventListener('change', save); ri.addEventListener('keydown', e=>{ if (e.key==='Enter'){ e.preventDefault(); ri.blur(); } });
+        repInputs.push([ri, save]);
+        row.append(lb, ri); pk.append(row); });
+      const d=document.createElement('button'); d.type='button'; d.className='done-btn'; d.textContent='تم'; d.onclick=()=>{ if (document.activeElement===oi) saveOwner(); repInputs.forEach(([el,sv])=>{ if (document.activeElement===el) sv(); }); pickerId=null; render(); };
+      pk.append(d); wrap.append(pk);
+    }
+    return wrap;
+  }
+  let view = 'board';
+  try { view = localStorage.getItem('plan-view') === 'map' ? 'map' : 'board'; } catch(e){}
+  function setView(v){ view = v; try{ localStorage.setItem('plan-view', v); }catch(e){} render(true); }
+  document.getElementById('view-board').onclick = () => setView('board');
+  document.getElementById('view-map').onclick = () => setView('map');
+  const PC = i => ['--pc:var(--p'+(i%6)+')','--pcs:var(--p'+(i%6)+'s)'].join(';');
+  let roadRO = null;
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && pending) render(true); });
+  let zoom = 1;
+  try { const z = parseFloat(localStorage.getItem('plan-zoom')); if (z >= 0.3 && z <= 1.6) zoom = z; } catch(e){}
+  function relPos(el, root){ let x = 0, y = 0, n = el; while (n && n !== root){ x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return {x, y}; }
+  function applyZoom(road){
+    const view = road.parentElement; if (!view) return;
+    road.style.transform = 'scale(' + zoom + ')';
+    view.style.height = Math.ceil(road.offsetHeight * zoom) + 'px';
+    const v = document.querySelector('.zoom-val'); if (v) v.textContent = Math.round(zoom * 100) + '%';
+  }
+  function setZoom(z, road){ zoom = Math.min(1.6, Math.max(0.3, Math.round(z * 100) / 100)); try{ localStorage.setItem('plan-zoom', zoom); }catch(e){} applyZoom(road); }
+  function fitZoom(road){
+    const top = road.parentElement.getBoundingClientRect().top;
+    const avail = Math.max(240, window.innerHeight - Math.max(0, top) - 24);
+    setZoom(Math.min(1, avail / road.offsetHeight), road);
+  }
+  function drawRoad(road){
+    if (!road.isConnected) return;
+    const mobile = window.matchMedia && matchMedia('(max-width:640px)').matches;
+    const W = road.offsetWidth, H = road.offsetHeight; if (!W || !H) return;
+    const pts = [...road.querySelectorAll('[data-pt]')].map(el => { const q = relPos(el, road);
+      let x = q.x + el.offsetWidth/2; if (mobile) x = W - 32; return {x, y: q.y + el.offsetHeight/2, done: el.dataset.done==='1'}; });
+    if (pts.length < 2) { applyZoom(road); return; }
+    let d = 'M'+pts[0].x+' '+pts[0].y, dd = d, lastDone = 0;
+    pts.forEach((q,i)=>{ if (q.done) lastDone = i; });
+    for (let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i], my=(a.y+b.y)/2; const seg=' C'+a.x+' '+my+' '+b.x+' '+my+' '+b.x+' '+b.y; d+=seg; if (i<=lastDone) dd+=seg; }
+    const ns='http://www.w3.org/2000/svg';
+    let svg = road.querySelector('svg'); if (svg) svg.remove();
+    svg = document.createElementNS(ns,'svg'); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('aria-hidden','true');
+    const mk = (path, stroke, w, dash) => { const e=document.createElementNS(ns,'path'); e.setAttribute('d',path); e.setAttribute('fill','none'); e.setAttribute('stroke',stroke); e.setAttribute('stroke-width',w); e.setAttribute('stroke-linecap','round'); if (dash) e.setAttribute('stroke-dasharray',dash); svg.append(e); };
+    mk(d, 'var(--line)', 22);
+    if (lastDone > 0) mk(dd, 'var(--pc)', 22);
+    mk(d, 'var(--surface)', 2.5, '10 12');
+    road.prepend(svg);
+    applyZoom(road);
+    if (roadRO) roadRO.disconnect();
+    if (window.ResizeObserver){ let w0 = road.parentElement.clientWidth; roadRO = new ResizeObserver(()=>{ const w = road.parentElement.clientWidth; if (Math.abs(w - w0) > 2){ w0 = w; drawRoad(road); } }); roadRO.observe(road.parentElement); }
+  }
+  let mapPhase = null;
+  try { mapPhase = localStorage.getItem('plan-map-phase'); } catch(e){}
+  function selectMapPhase(id){ mapPhase = id; try{ localStorage.setItem('plan-map-phase', id); }catch(e){} render(true); }
+  function renderRoadmap(phases){
+    const r = document.getElementById('roadmap');
+    r.innerHTML = '';
+    if (!phases.find(p=>p.id===mapPhase)) mapPhase = (phases.find(p=>p.status==='progress') || phases.find(p=>p.status!=='done') || phases[0]).id;
+    const stats = p => { const its = goalsOf(p.id).filter(g=>g.kind!=='section'); const dn = its.filter(g=>g.done).length; const st = STATUS[p.status] ? p.status : 'todo'; return {its, dn, st, pct: its.length ? Math.round(dn/its.length*100) : (st==='done'?100:0)}; };
+
+    const track = document.createElement('div'); track.className = 'rm-track';
+    phases.forEach((p, i) => {
+      const {st, pct} = stats(p);
+      const col = document.createElement('div'); col.className = 'rm-col ' + st + (p.id===mapPhase ? ' sel' : ''); col.style.cssText = PC(i);
+      const b = document.createElement('button'); b.type='button'; b.className='rm-step'; b.setAttribute('aria-pressed', String(p.id===mapPhase));
+      b.setAttribute('aria-label', 'المرحلة ' + i + ': ' + (p.name||''));
+      b.onclick = () => selectMapPhase(p.id);
+      const node = document.createElement('span'); node.className='rm-node'; node.textContent = st==='done' ? '✓' : i;
+      const nm = document.createElement('span'); nm.className='rm-step-name'; nm.textContent = p.name || ('مرحلة ' + i);
+      const pc = document.createElement('span'); pc.className='rm-step-pct'; pc.textContent = pct + '%';
+      b.append(node, nm, pc); col.append(b); track.append(col);
+    });
+
+    const idx = phases.findIndex(p=>p.id===mapPhase);
+    const p = phases[idx]; const {its, dn, st, pct} = stats(p);
+    const spot = document.createElement('section'); spot.className='spot'; spot.style.cssText = PC(idx);
+    const head = document.createElement('div'); head.className='spot-head';
+    const num = document.createElement('span'); num.className='spot-num'; num.textContent = idx; num.setAttribute('aria-hidden','true');
+    const tt = document.createElement('div'); tt.className='spot-title';
+    const k = document.createElement('span'); k.className='rm-kicker'; k.textContent = 'المرحلة ' + idx;
+    const h = document.createElement('h2'); h.textContent = p.name || 'مرحلة';
+    const chip = document.createElement('span'); chip.className='st st-'+st; chip.textContent = STATUS[st]; chip.style.alignSelf='flex-start';
+    tt.append(k, h, chip);
+    const sx = document.createElement('div'); sx.className='spot-stats';
+    const ring = document.createElement('div'); ring.className='rm-ring'; ring.style.setProperty('--v', pct);
+    if (st==='done') ring.style.background = 'conic-gradient(var(--done) calc(var(--v)*1%),var(--done-soft) 0)';
+    const rs = document.createElement('span'); rs.textContent = pct + '%'; ring.append(rs);
+    const cnt = document.createElement('div'); cnt.className='rm-count';
+    const b1 = document.createElement('b'); b1.textContent = dn + ' / ' + its.length; const s1 = document.createElement('span'); s1.textContent = 'هدف مكتمل';
+    cnt.append(b1, s1);
+    const tg = document.createElement('div'); tg.className='rm-tags';
+    TAGS.forEach(t => { const c = its.filter(g=>(g.tags||[]).includes(t.id)).length; if (!c) return;
+      const e = document.createElement('span'); e.className='tag tag-'+t.id; e.textContent=t.label; const bb=document.createElement('b'); bb.textContent=c; e.append(bb); tg.append(e); });
+    cnt.append(tg);
+    sx.append(ring, cnt);
+    const nav = document.createElement('div'); nav.className='spot-nav';
+    const prev = document.createElement('button'); prev.type='button'; prev.className='nav-btn'; prev.textContent='→'; prev.setAttribute('aria-label','المرحلة السابقة'); prev.disabled = idx<=0; prev.onclick=()=>selectMapPhase(phases[idx-1].id);
+    const next = document.createElement('button'); next.type='button'; next.className='nav-btn'; next.textContent='←'; next.setAttribute('aria-label','المرحلة التالية'); next.disabled = idx>=phases.length-1; next.onclick=()=>selectMapPhase(phases[idx+1].id);
+    nav.append(prev, next);
+    head.append(num, tt, sx, nav);
+
+    const grid = document.createElement('div'); grid.className='road'; grid.setAttribute('dir','ltr');
+    const goals = goalsOf(p.id);
+    const firstOpen = goals.find(g=>g.kind!=='section' && !g.done);
+    const startRow = document.createElement('div'); startRow.className='road-end';
+    const sp = document.createElement('span'); sp.className='road-pill'; sp.dataset.pt='1'; sp.textContent = 'البداية · المرحلة ' + idx; sp.dir='rtl';
+    startRow.append(sp); grid.append(startRow);
+    if (!goals.length){ const e=document.createElement('div'); e.className='spot-empty'; e.style.cssText='position:relative;z-index:1;margin:12px 0'; e.dir='rtl'; e.textContent='ما فيه أهداف في هذه المرحلة بعد'; grid.append(e); }
+    let side = 0;
+    goals.forEach(g => {
+      const row = document.createElement('div'); row.className='road-row';
+      if (g.kind==='section'){
+        row.style.minHeight='76px';
+        const sg = document.createElement('span'); sg.className='road-sign'; sg.dataset.pt='1'; sg.style.left='50%'; sg.textContent = g.text || ''; row.append(sg); grid.append(row); return;
+      }
+      const right = side % 2 === 0; side++;
+      const node = document.createElement('span'); node.className='stop-node' + (g.done?' done':'') + (g===firstOpen?' here':''); node.dataset.pt='1'; node.dataset.done = g.done ? '1' : '';
+      node.style.left = right ? '70%' : '30%'; node.textContent = g.done ? '✓' : ''; node.setAttribute('aria-hidden','true');
+      const card = document.createElement('div'); card.className='stop-card'+(g.done?' done':''); card.style.gridColumn = right ? '3' : '1'; card.style.gridRow='1';
+      const cs = sysOf(g); if (cs){ card.classList.add('has-sys','sys-'+cs); card.append(sysLabels(g)); }
+      const tx = document.createElement('span'); tx.className='g-text'; tx.textContent = g.text || ''; card.append(tx);
+      const tags = (g.tags||[]).filter(x=>TAG_LABEL[x]);
+      const mc = metaChips(g);
+      if (tags.length || mc.length){ const rw=document.createElement('div'); rw.className='tags'; tags.forEach(x=>{ const c=document.createElement('span'); c.className='tag tag-'+x; c.textContent=TAG_LABEL[x]; rw.append(c); }); mc.forEach(c=>rw.append(c)); card.append(rw); }
+      row.append(card, node);
+      if (g===firstOpen){ const h=document.createElement('span'); h.className='stop-here'; h.style.left = node.style.left; h.textContent='نحن هنا'; row.append(h); }
+      grid.append(row);
+    });
+    const endRow = document.createElement('div'); endRow.className='road-end';
+    const fp = document.createElement('span'); fp.className='road-pill finish'; fp.dataset.pt='1'; fp.dir='rtl'; fp.textContent = '🏁 نهاية المرحلة ' + idx;
+    endRow.append(fp); grid.append(endRow);
+    const view = document.createElement('div'); view.className = 'road-view'; view.append(grid);
+    const zb = document.createElement('div'); zb.className = 'zoom-bar';
+    const zg = document.createElement('div'); zg.className = 'zoom-grp';
+    const zbtn = (txt, label, fn) => { const b = document.createElement('button'); b.type='button'; b.textContent = txt; b.setAttribute('aria-label', label); b.title = label; b.onclick = fn; return b; };
+    const zv = document.createElement('span'); zv.className = 'zoom-val'; zv.textContent = Math.round(zoom*100) + '%';
+    zg.append(zbtn('−','تصغير',()=>setZoom(zoom-0.15, grid)), zv, zbtn('+','تكبير',()=>setZoom(zoom+0.15, grid)), zbtn('ملاءمة الشاشة','عرض المرحلة كاملة في الشاشة',()=>fitZoom(grid)), zbtn('100%','الحجم الطبيعي',()=>setZoom(1, grid)));
+    const zh = document.createElement('span'); zh.className = 'zoom-hint'; zh.textContent = 'Ctrl + عجلة الماوس أو قرصة اللوحة للتكبير والتصغير';
+    const fs = zbtn('⛶ عرض تقديمي','ملء الشاشة للعرض', async () => {
+      try { if (document.fullscreenElement) await document.exitFullscreen(); else { await spot.requestFullscreen(); setTimeout(()=>fitZoom(grid), 150); } }
+      catch(e){ toast('ملء الشاشة غير متاح هنا، استخدمي «ملاءمة الشاشة»'); }
+    });
+    zb.append(zg, zh, fs);
+    view.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.08 : 0.92), grid); }, {passive:false});
+    requestAnimationFrame(() => drawRoad(grid));
+    const foot = document.createElement('div'); foot.style.cssText='display:flex;justify-content:flex-end';
+    const edit = document.createElement('button'); edit.type='button'; edit.className='btn'; edit.textContent = canWrite ? 'تعديل أهداف هذه المرحلة' : 'عرض المرحلة في قائمة الأهداف';
+    edit.onclick = () => { view='board'; try{ localStorage.setItem('plan-view','board'); }catch(e){} render(true); requestAnimationFrame(()=>goToPhase(p.id)); };
+    foot.style.gap='8px';
+    if (dl) foot.append(imgBtn(p.id,'btn',true));
+    foot.append(edit);
+    foot.classList.add('spot-foot');
+    spot.append(head, zb, view, foot);
+
+    const legend = document.createElement('div'); legend.className = 'rm-legend';
+    legend.innerHTML = '<span><i class="d"></i>تم الانتهاء</span><span><i class="p"></i>جاري العمل</span><span><i></i>لم تبدأ</span><span>اضغط على أي مرحلة لعرض أهدافها</span>';
+    r.append(track, legend, spot);
+  }
+  let confirmKey = null, loaded = { phases:false, goals:false };
+  let sortables = [];
+  const STATUS = {todo:'لم تبدأ', progress:'جاري العمل', done:'تم الانتهاء'};
+  const NEXT = {todo:'progress', progress:'done', done:'todo'};
+
+  const ICON = {
+    trash:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+    grip:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>'
+  };
+
+  function toast(msg){
+    const t = document.createElement('div'); t.className='toast'; t.textContent=msg;
+    document.body.appendChild(t); setTimeout(()=>t.remove(), 2600);
+  }
+  function setStatus(msg, warn){ statusEl.textContent = msg || ''; statusEl.classList.toggle('warn', !!warn); }
+
+  async function write(fn){
+    try { await fn(); }
+    catch(e){
+      if (e && e.code === 'invalid_argument') { canWrite = false; toast('ما عندك صلاحية تعديل هذه الخطة'); render(); }
+      else if (e && e.code === 'quota_exceeded') toast('وصلت الخطة للحد الأعلى من البيانات');
+      else toast('ما تم الحفظ، حاول مرة ثانية');
+    }
+  }
+
+  const sortedPhases = () => [...state.phases.entries()].map(([id,p])=>({id,...p})).sort((a,b)=>(a.order??0)-(b.order??0));
+  const goalsOf = pid => [...state.goals.entries()].map(([id,g])=>({id,...g})).filter(g=>g.phaseId===pid).sort((a,b)=>(a.order??0)-(b.order??0));
+
+  function startEdit(slot, value, onSave){
+    if (!canWrite) return;
+    editing = true;
+    const input = document.createElement('input');
+    input.className='edit-input'; input.value=value; input.id='edit-'+Math.random().toString(36).slice(2);
+    slot.replaceChildren(input); input.focus(); input.select();
+    let done = false;
+    const finish = (save) => {
+      if (done) return; done = true; editing = false;
+      const v = input.value.trim();
+      if (save && v && v !== value) onSave(v);
+      render(true);
+    };
+    input.addEventListener('keydown', e => { if (e.key==='Enter'){ e.preventDefault(); finish(true);} if (e.key==='Escape') finish(false); });
+    input.addEventListener('blur', () => finish(true));
+  }
+
+  function editableBtn(text, cls){
+    const b = document.createElement('button'); b.type='button'; b.className='editable '+cls; b.textContent=text;
+    if (!canWrite) b.disabled = true;
+    return b;
+  }
+
+  function confirmRow(key, label, onYes){
+    const d = document.createElement('div'); d.className='confirm';
+    const s = document.createElement('span'); s.textContent=label;
+    const y = document.createElement('button'); y.type='button'; y.className='yes'; y.textContent='حذف';
+    const n = document.createElement('button'); n.type='button'; n.className='no'; n.textContent='إلغاء';
+    y.onclick = () => { confirmKey=null; onYes(); render(); };
+    n.onclick = () => { confirmKey=null; render(); };
+    d.append(s,y,n); return d;
+  }
+
+  let dl = null;
+  const PCOL = ['#2C54E5','#0E7C74','#7A3FC9','#B45309','#BE185D','#3F4C66'];
+  const PSOFT = ['#E6ECFD','#DDF3F0','#F0E7FC','#FBF0DC','#FCE7F1','#E7EBF1'];
+  const SCOL = {fawtara:'#7A3FC9', 'fawtara-app':'#0369A1', tawajud:'#0E7C74', 'tawajud-app':'#BE185D', rasd:'#2C54E5', cp:'#9A5B0B'};
+  const TSYS = {rasd:1, tawajud:1, fawtara:1, cp:1};
+  const TCOL = {rasd:['#2C54E5','#FFFFFF'], tawajud:['#0E7C74','#FFFFFF'], fawtara:['#7A3FC9','#FFFFFF'], cp:['#9A5B0B','#FFFFFF'], fix:['#B4302A','#FBE8E6'], general:['#2C54E5','#E6ECFD'], newreq:['#0E7C74','#DDF3F0'], review:['#9A5B0B','#FBF0DC'], check:['#7A3FC9','#F0E7FC']};
+  function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r); ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath(); }
+  function wrapText(ctx, text, maxW){
+    const words = String(text||'').split(/\s+/).filter(Boolean); const lines = []; let cur = '';
+    words.forEach(w => { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; } });
+    if (cur) lines.push(cur); return lines.length ? lines : [''];
+  }
+  const FD = '"Readex Pro","IBM Plex Sans Arabic",sans-serif', FB = '"IBM Plex Sans Arabic",sans-serif';
+  function paintPhase(ctx, p, idx, draw){
+    const W = 1000, PAD = 48, R = W - PAD, IN = W - PAD*2;
+    const pc = PCOL[idx%6], ps = PSOFT[idx%6];
+    const goals = goalsOf(p.id); const items = goals.filter(g=>g.kind!=='section'); const dn = items.filter(g=>g.done).length;
+    const st = STATUS[p.status] ? p.status : 'todo'; const pct = items.length ? Math.round(dn/items.length*100) : (st==='done'?100:0);
+    ctx.direction = 'rtl'; ctx.textBaseline = 'alphabetic';
+    let y = 0;
+    // header band
+    ctx.font = '700 36px ' + FD; const nameLines = wrapText(ctx, p.name || ('مرحلة ' + idx), IN - 130);
+    const headH = 64 + 26 + 18 + nameLines.length*50 + 20 + 34 + 22 + 10 + 22;
+    if (draw){ ctx.fillStyle = '#F4F6FB'; ctx.fillRect(0,0,ctx.canvas.width/2,ctx.canvas.height/2); ctx.fillStyle = ps; ctx.fillRect(0,0,W,headH); ctx.fillStyle = pc; ctx.fillRect(0,0,W,10); }
+    y = 64;
+    if (draw){ ctx.fillStyle = pc; rr(ctx, R-96, y, 96, 96, 24); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '700 50px ' + FD; ctx.textAlign = 'center'; ctx.fillText(st==='done' ? '✓' : String(idx), R-48, y+66); }
+    const TX = R - 96 - 28;
+    ctx.textAlign = 'right';
+    if (draw){ ctx.fillStyle = pc; ctx.font = '600 22px ' + FB; ctx.fillText('المرحلة ' + idx, TX, y+24); }
+    y += 26 + 18;
+    ctx.font = '700 36px ' + FD;
+    nameLines.forEach(l => { y += 46; if (draw){ ctx.fillStyle = '#05173A'; ctx.fillText(l, TX, y); } y += 4; });
+    y += 20;
+    // status chip + count
+    ctx.font = '600 20px ' + FB;
+    const stTxt = STATUS[st]; const stW = ctx.measureText(stTxt).width + 44;
+    const stC = st==='done' ? ['#1E7A4F','#E2F2EA'] : st==='progress' ? ['#9A5B0B','#FBF0DC'] : ['#55627D','#FFFFFF'];
+    if (draw){ ctx.fillStyle = stC[1]; rr(ctx, TX-stW, y, stW, 34, 9); ctx.fill(); ctx.fillStyle = stC[0]; ctx.beginPath(); ctx.arc(TX-18, y+17, 5, 0, Math.PI*2); ctx.fill(); ctx.fillText(stTxt, TX-30, y+24);
+      ctx.fillStyle = '#55627D'; ctx.font = '500 20px ' + FB; ctx.fillText(`${dn} من ${items.length} هدف مكتمل`, TX-stW-20, y+24);
+      ctx.textAlign = 'left'; ctx.fillStyle = pc; ctx.font = '700 34px ' + FD; ctx.fillText(pct + '%', PAD, y+30); ctx.textAlign = 'right'; }
+    y += 34 + 22;
+    if (draw){ ctx.fillStyle = 'rgba(255,255,255,.75)'; rr(ctx, PAD, y, IN, 10, 5); ctx.fill(); if (pct>0){ ctx.fillStyle = st==='done' ? '#1E7A4F' : pc; const w = Math.max(10, IN*pct/100); rr(ctx, R-w, y, w, 10, 5); ctx.fill(); } }
+    y = headH + 36;
+    // goals
+    if (!goals.length){ if (draw){ ctx.fillStyle = '#55627D'; ctx.font = '500 22px ' + FB; ctx.textAlign='center'; ctx.fillText('ما فيه أهداف في هذه المرحلة بعد', W/2, y+30); ctx.textAlign='right'; } y += 60; }
+    goals.forEach(g => {
+      if (g.kind === 'section'){
+        y += 14; ctx.font = '700 25px ' + FD; const ls = wrapText(ctx, g.text, IN);
+        ls.forEach(l => { y += 34; if (draw){ ctx.fillStyle = pc; ctx.fillText(l, R, y); } });
+        y += 12; if (draw){ ctx.fillStyle = pc; ctx.globalAlpha = .3; ctx.fillRect(PAD, y, IN, 2); ctx.globalAlpha = 1; } y += 16; return;
+      }
+      ctx.font = '500 22px ' + FB; const ls = wrapText(ctx, g.text, IN - 100);
+      const tags = (g.tags||[]).filter(t=>TAG_LABEL[t]);
+      const chips = tags.map(t => { const c = TCOL[t] || ['#55627D','#EDF1F9']; return {lab:TAG_LABEL[t], fg:c[0], bg:c[1], out:!!TSYS[t], r:14}; });
+      const gst = stageOf(g); if (gst){ const ok = /-done$/.test(gst); chips.push({lab:STAGE_LABEL[gst], fg:'#05173A', bg:'#FFFFFF', out:true, oc:'#DCE2EF', dot: gst==='todo' ? '#55627D' : ok ? '#1E7A4F' : '#9A5B0B', r:14}); }
+      const gwt = waitOf(g); if (gwt) chips.push({lab:'بانتظار: ' + WAIT_LABEL[gwt], fg:'#9A5B0B', bg:'#FBF0DC', r:6});
+      const gow = ownerOf(g); if (gow) chips.push({lab:'المسؤول: ' + gow, fg:'#2C54E5', bg:'#E6ECFD', out:true, oc:'#2C54E5', r:14});
+      repsOf(g).forEach(r => chips.push({lab: REP_LABEL[r.team] + (r.name ? ': ' + r.name : ''), fg:'#05173A', bg:'#EDF1F9', r:6}));
+      ctx.font = '600 16px ' + FB;
+      const CW = IN - 100; let rows = chips.length ? 1 : 0, rx = 0;
+      chips.forEach(c => { c.w = ctx.measureText(c.lab).width + 26 + (c.dot ? 16 : 0); if (rx && rx + c.w > CW){ rows++; rx = 0; } c.row = rows - 1; c.x = rx; rx += c.w + 8; });
+      const gsl = sysList(g); const gsys = gsl[0] || ''; const SO = gsys ? 36 : 0;
+      const h = 22 + SO + ls.length*36 + (rows ? rows*36 + 6 : 0) + 18;
+      if (draw){
+        ctx.fillStyle = g.done ? '#F1F8F4' : '#FFFFFF'; rr(ctx, PAD, y, IN, h, 14); ctx.fill();
+        ctx.strokeStyle = g.done ? '#B9DCC8' : '#DCE2EF'; ctx.lineWidth = 2; ctx.stroke();
+        const cx = R - 38, cy = y + 22 + SO + 22;
+        ctx.beginPath(); ctx.arc(cx, cy, 15, 0, Math.PI*2);
+        if (g.done){ ctx.fillStyle = '#1E7A4F'; ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '700 18px ' + FB; ctx.textAlign='center'; ctx.fillText('✓', cx, cy+7); ctx.textAlign='right'; }
+        else { ctx.strokeStyle = '#B7C0D4'; ctx.lineWidth = 3; ctx.stroke(); }
+        ctx.font = '500 22px ' + FB; ctx.fillStyle = g.done ? '#55627D' : '#05173A';
+        if (gsys){ ctx.save(); rr(ctx, PAD, y, IN, h, 14); ctx.clip(); const segH = h / gsl.length; gsl.forEach((x,k)=>{ ctx.fillStyle = SCOL[x]; ctx.fillRect(R-10, y + k*segH, 10, segH + 1); }); ctx.restore(); ctx.font = '700 16px ' + FB;
+          let bx = R - 74; gsl.forEach(x => { const sc = SCOL[x]; const lw = ctx.measureText(SYS_LABEL[x]).width + 24; ctx.fillStyle = sc; rr(ctx, bx - lw, y + 18, lw, 28, 6); ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.fillText(SYS_LABEL[x], bx - 12, y + 18 + 20); bx -= lw + 8; });
+          ctx.font = '500 22px ' + FB; ctx.fillStyle = g.done ? '#55627D' : '#05173A'; }
+        ls.forEach((l,i) => ctx.fillText(l, R - 74, y + 22 + SO + 28 + i*36));
+        if (chips.length){ const ty0 = y + 22 + SO + ls.length*36 + 8; ctx.font = '600 16px ' + FB;
+          chips.forEach(c => { const tx = R - 74 - c.x, ty = ty0 + c.row*36;
+            rr(ctx, tx - c.w, ty, c.w, 28, c.r); ctx.fillStyle = c.bg; ctx.fill(); if (c.out){ ctx.strokeStyle = c.oc || c.fg; ctx.lineWidth = 1.5; ctx.stroke(); }
+            let lx = tx - 13; if (c.dot){ ctx.fillStyle = c.dot; ctx.beginPath(); ctx.arc(tx - 17, ty + 14, 4.5, 0, Math.PI*2); ctx.fill(); lx -= 16; }
+            ctx.fillStyle = c.fg; ctx.fillText(c.lab, lx, ty + 20); }); }
+      }
+      y += h + 12;
+    });
+    // footer
+    y += 24;
+    if (draw){ ctx.fillStyle = '#DCE2EF'; ctx.fillRect(PAD, y, IN, 2); ctx.font = '500 18px ' + FB; ctx.fillStyle = '#55627D';
+      ctx.fillText((state.title || 'خطة المشروع') + ' · منظومة رصد السحابية', R, y + 38);
+      ctx.textAlign = 'left'; let d = ''; try { d = new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', {day:'numeric', month:'long', year:'numeric'}); } catch(e){}
+      ctx.fillText(d, PAD, y + 38); ctx.textAlign = 'right'; }
+    y += 66;
+    return y;
+  }
+  async function savePhaseImage(pid, btn){
+    if (!dl) return;
+    const phases = sortedPhases(); const idx = phases.findIndex(x=>x.id===pid); if (idx < 0) return;
+    const p = phases[idx];
+    if (btn) btn.disabled = true;
+    try {
+      try { await Promise.all(['700 36px "Readex Pro"','600 22px "IBM Plex Sans Arabic"','500 22px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f, 'أب'))); } catch(e){}
+      const c = document.createElement('canvas'); const S = 3; c.width = 1000*S; c.height = 100; let ctx = c.getContext('2d'); ctx.scale(S,S);
+      const H = paintPhase(ctx, p, idx, false);
+      c.height = Math.ceil(H)*S; ctx = c.getContext('2d'); ctx.scale(S,S);
+      paintPhase(ctx, p, idx, true);
+      const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+      if (!blob) throw {code:'bad_request'};
+      const safe = String(p.name||'').replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,60);
+      await dl.save({filename: `المرحلة ${idx}${safe ? ' - ' + safe : ''}.png`, data: blob});
+      toast('تم حفظ صورة المرحلة');
+    } catch(e){
+      const code = e && e.code;
+      if (code === 'declined') {}
+      else if (code === 'rate_limited') toast('فيه نافذة حفظ مفتوحة، جرّب بعد شوي');
+      else toast('ما قدرت أحفظ الصورة هنا');
+    } finally { if (btn) btn.disabled = false; }
+  }
+  function imgBtn(pid, cls, withText){
+    const b = document.createElement('button'); b.type='button'; b.className = cls;
+    b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>' + (withText ? '<span>حفظ المرحلة كصورة</span>' : '');
+    b.title = 'حفظ أهداف المرحلة كصورة'; b.setAttribute('aria-label','حفظ أهداف المرحلة كصورة');
+    b.onclick = () => savePhaseImage(pid, b); return b;
+  }
+
+  function render(force){
+    if (dragging || editing || (document.fullscreenElement && view === 'map')) { pending = true; return; }
+    pending = false;
+    app.classList.toggle('can-edit', canWrite);
+    $('#add-phase').hidden = !canWrite;
+    $('#hint').hidden = !canWrite;
+
+    const titleSlot = $('#title-slot');
+    const tb = editableBtn(state.title, 'title-btn');
+    tb.style.font='inherit';
+    tb.onclick = () => startEdit(titleSlot, state.title, v => { state.title=v; write(()=>db.doc('meta/plan').set({title:v})); });
+    titleSlot.replaceChildren(tb);
+
+    sortables.forEach(s=>s.destroy()); sortables = [];
+    const phases = sortedPhases();
+    const allGoals = [...state.goals.values()].filter(g=>g.kind!=='section');
+    const doneAll = allGoals.filter(g=>g.done).length;
+    $('#summary').textContent = (loaded.phases && loaded.goals) || phases.length
+      ? `${phases.length} مراحل · ${allGoals.length} هدف · ${doneAll} مكتمل`
+      : $('#summary').textContent;
+
+    if (!phases.length){
+      if (loaded.phases) {
+        board.innerHTML = '<div class="empty-board"><strong>ما فيه مراحل بعد</strong>' + (canWrite ? 'اضغط «إضافة مرحلة» لبدء الخطة.' : 'المراحل بتظهر هنا أول ما تنضاف.') + '</div>';
+      }
+      return;
+    }
+
+    if (focusPhase && !state.phases.has(focusPhase)) focusPhase = '';
+    renderFilters();
+    renderJourney(phases);
+    const isMap = view === 'map';
+    document.getElementById('view-board').setAttribute('aria-pressed', String(!isMap));
+    document.getElementById('view-map').setAttribute('aria-pressed', String(isMap));
+    document.getElementById('roadmap').hidden = !isMap;
+    board.hidden = isMap; document.getElementById('board-nav').hidden = isMap || !!focusPhase;
+    board.classList.toggle('single', !!focusPhase);
+    document.getElementById('filters').hidden = isMap;
+    if (isMap) { $('#hint').hidden = true; renderRoadmap(phases); }
+    const frag = document.createDocumentFragment();
+    phases.forEach((p, i) => {
+      if (focusPhase && p.id !== focusPhase) return;
+      const goals = goalsOf(p.id);
+      const items = goals.filter(g=>g.kind!=='section');
+      const done = items.filter(g=>g.done).length;
+      const sec = document.createElement('section'); sec.className='phase'; sec.dataset.id=p.id; sec.style.cssText = PC(i);
+
+      const head = document.createElement('div'); head.className='phase-head';
+      const tag = document.createElement('span'); tag.className='phase-tag'; tag.textContent = 'مرحلة ' + i;
+      const stv = STATUS[p.status] ? p.status : 'todo';
+      let st;
+      if (canWrite){
+        st = document.createElement('span'); st.className = 'st-wrap st-'+stv;
+        const sel = document.createElement('select'); sel.className = 'st st-'+stv; sel.id = 'status-'+p.id; sel.setAttribute('aria-label','حالة المرحلة');
+        ['todo','progress','done'].forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent=STATUS[k]; if(k===stv) o.selected=true; sel.append(o); });
+        sel.onchange = () => {
+          const nx = sel.value; state.phases.get(p.id).status = nx;
+          const open = goalsOf(p.id).filter(g=>g.kind!=='section' && !g.done);
+          confirmKey = (nx==='done' && open.length) ? 'd:'+p.id : (confirmKey==='d:'+p.id ? null : confirmKey);
+          render(); write(()=>db.doc('phases/'+p.id).update({status:nx}));
+        };
+        st.append(sel);
+      } else {
+        st = document.createElement('span'); st.className='st st-'+stv; st.textContent=STATUS[stv];
+      }
+      const sp = document.createElement('span'); sp.className='head-spacer';
+      head.append(tag, st, sp);
+      if (dl) head.append(imgBtn(p.id,'icon-btn'));
+      if (canWrite){
+        const h = document.createElement('span'); h.className='icon-btn phase-handle'; h.title='اسحب لترتيب المراحل'; h.innerHTML=ICON.grip; h.setAttribute('aria-label','سحب المرحلة');
+        const d = document.createElement('button'); d.type='button'; d.className='icon-btn del'; d.innerHTML=ICON.trash; d.setAttribute('aria-label','حذف المرحلة');
+        d.onclick = () => { confirmKey='p:'+p.id; render(); };
+        head.append(h, d);
+      }
+      sec.classList.add('is-'+stv);
+      const tw = document.createElement('div'); tw.className='phase-title';
+      const kicker = document.createElement('span'); kicker.className='phase-kicker'; kicker.textContent = 'المرحلة ' + i;
+      const nameSlot = document.createElement('div');
+      const nb = editableBtn(p.name || 'مرحلة', 'phase-name');
+      nb.onclick = () => startEdit(nameSlot, p.name||'', v => { state.phases.get(p.id).name=v; write(()=>db.doc('phases/'+p.id).update({name:v})); });
+      nameSlot.append(nb);
+      const meta = document.createElement('span'); meta.className='phase-meta';
+      meta.textContent = items.length ? `${items.length} أهداف · ${done} مكتمل` : 'بدون أهداف';
+      tw.append(kicker, nameSlot, meta);
+      const numeral = document.createElement('span'); numeral.className='phase-numeral'; numeral.textContent = i; numeral.setAttribute('aria-hidden','true');
+      const pm = document.createElement('button'); pm.type='button'; pm.className='phase-mark'; pm.id='pmark-'+p.id; pm.textContent='✓'; pm.disabled=!canWrite;
+      pm.setAttribute('aria-pressed', String(stv==='done')); pm.setAttribute('aria-label', stv==='done' ? 'المرحلة مكتملة، اضغط للتراجع' : 'تحديد المرحلة كمكتملة'); pm.title = stv==='done' ? 'المرحلة مكتملة · اضغط للتراجع' : 'تحديد المرحلة كمكتملة';
+      pm.onclick = () => {
+        const nx = stv==='done' ? 'progress' : 'done'; state.phases.get(p.id).status = nx;
+        const open = goalsOf(p.id).filter(g=>g.kind!=='section' && !g.done);
+        confirmKey = (nx==='done' && open.length) ? 'd:'+p.id : (confirmKey==='d:'+p.id ? null : confirmKey);
+        render(); write(()=>db.doc('phases/'+p.id).update({status:nx}));
+      };
+      const trow = document.createElement('div'); trow.className='phase-title-row'; trow.append(numeral, tw, pm);
+      const top = document.createElement('div'); top.className='phase-top'; top.append(head, trow);
+      sec.append(top);
+      if (confirmKey === 'd:'+p.id){
+        const open = goals.filter(g=>g.kind!=='section' && !g.done);
+        if (open.length){
+          const d = document.createElement('div'); d.className='confirm finish';
+          const t = document.createElement('span'); t.textContent = `باقي ${open.length} أهداف غير مكتملة. نحددها كلها مكتملة؟`;
+          const y = document.createElement('button'); y.type='button'; y.className='yes'; y.textContent='نعم، أكملها';
+          const n = document.createElement('button'); n.type='button'; n.className='no'; n.textContent='لا';
+          y.onclick = async () => { confirmKey=null; open.forEach(g=>{ state.goals.get(g.id).done=true; }); render(); for (const g of open) await write(()=>db.doc('goals/'+g.id).update({done:true})); };
+          n.onclick = () => { confirmKey=null; render(); };
+          d.append(t,y,n); sec.append(d);
+        }
+      }
+      if (confirmKey === 'p:'+p.id){
+        sec.append(confirmRow(confirmKey, goals.length ? `حذف المرحلة مع ${goals.length} أهداف؟` : 'حذف المرحلة؟', () => deletePhase(p.id)));
+      }
+      const bar = document.createElement('div'); bar.className='bar';
+      bar.innerHTML = `<span style="width:${items.length? Math.round(done/items.length*100):0}%"></span>`;
+      sec.append(bar);
+
+      sysGroups(goals).forEach(grp => {
+      if (anyFilter() && !grp.goals.some(g=>g.kind!=='section' && passes(g))) return;
+      if (grp.head){ const sh=document.createElement('div'); sh.className='sys-head sys-'+(grp.sys||'none'); const its=grp.goals.filter(g=>g.kind!=='section');
+        const nm=document.createElement('span'); nm.textContent = SYS_LABEL[grp.sys] || 'غير مصنّف'; const ct=document.createElement('span'); ct.className='sys-count'; ct.textContent = its.filter(g=>g.done).length + ' / ' + its.length;
+        sh.append(nm, ct); sec.append(sh); }
+      const ul = document.createElement('ul'); ul.className='goals'; ul.dataset.phase=p.id; if (grp.head) ul.dataset.sys = grp.sys;
+      grp.goals.forEach(g => {
+        const isSec = g.kind==='section';
+        if (anyFilter() && (isSec || !passes(g))) return;
+        const li = document.createElement('li'); li.className='goal'+(isSec?' section':(g.done?' done':''))+((g.tags&&g.tags.length)?'':' no-tags'); li.dataset.id=g.id;
+        const gs = sysOf(g); if (gs && !isSec) li.classList.add('has-sys','sys-'+gs);
+        const mark = document.createElement('button'); mark.type='button'; mark.className='goal-mark'; mark.id='mark-'+g.id; mark.textContent='✓'; mark.disabled=!canWrite;
+        mark.setAttribute('aria-pressed', String(!!g.done)); mark.setAttribute('aria-label', g.done ? 'الهدف مكتمل، اضغط للتراجع' : 'تحديد الهدف كمكتمل'); mark.title = g.done ? 'مكتمل · اضغط للتراجع' : 'تحديد كمكتمل';
+        mark.onclick = () => { const v = !state.goals.get(g.id).done; state.goals.get(g.id).done = v; render(); write(()=>db.doc('goals/'+g.id).update({done:v})); };
+        const body = document.createElement('div'); body.className='goal-body';
+        const tb2 = editableBtn(g.text||'', 'goal-text');
+        tb2.onclick = () => startEdit(body, g.text||'', v => { state.goals.get(g.id).text=v; write(()=>db.doc('goals/'+g.id).update({text:v})); });
+        if (gs && !isSec) body.append(sysLabels(g));
+        body.append(tb2);
+        body.append(tagsBlock(g));
+        if (isSec) li.append(body); else li.append(mark, body);
+        if (canWrite){
+          const d = document.createElement('button'); d.type='button'; d.className='icon-btn del'; d.innerHTML=ICON.trash; d.setAttribute('aria-label','حذف الهدف');
+          d.onclick = () => { confirmKey='g:'+g.id; render(); };
+          li.append(d);
+        }
+        ul.append(li);
+        if (confirmKey === 'g:'+g.id){
+          const c = document.createElement('li'); c.className='filtered'; c.append(confirmRow(confirmKey, 'حذف الهدف؟', () => deleteGoal(g.id)));
+          ul.append(c);
+        }
+      });
+      sec.append(ul);
+      });
+
+      if (canWrite){
+        const form = document.createElement('form'); form.className='add-goal';
+        const inp = document.createElement('input'); inp.id='new-goal-'+p.id; inp.placeholder='هدف جديد…'; inp.setAttribute('aria-label','هدف جديد في '+(p.name||'المرحلة'));
+        const ab = document.createElement('button'); ab.type='submit'; ab.textContent='إضافة';
+        const ss = document.createElement('select'); ss.id='new-sys-'+p.id; ss.setAttribute('aria-label','النظام');
+        [{id:'',label:'النظام…'}, ...SYSTEMS].forEach(x=>{ const o=document.createElement('option'); o.value=x.id; o.textContent=x.label; if (x.id===lastSys) o.selected=true; ss.append(o); });
+        ss.onchange=()=>{ lastSys=ss.value; try{localStorage.setItem('plan-last-sys', lastSys);}catch(e){} };
+        form.append(inp, ss, ab);
+        form.onsubmit = e => { e.preventDefault(); let v=inp.value.trim(); if(!v) return; inp.value=''; let kind='goal'; if (v.startsWith('##')) { kind='section'; v=v.replace(/^#+\s*/,''); if(!v) return; } addGoal(p.id, v, kind, ss.value); };
+        sec.append(form);
+      }
+      frag.append(sec);
+    });
+
+    const focusedId = document.activeElement && document.activeElement.id;
+    board.replaceChildren(frag);
+    if (focusedId && focusedId.startsWith('new-goal-')) { const el=document.getElementById(focusedId); if (el) el.focus(); }
+
+    if (canWrite && window.Sortable){
+      board.querySelectorAll('.goals').forEach(ul => {
+        sortables.push(Sortable.create(ul, {
+          group:'goals', animation:150, ghostClass:'ghost', chosenClass:'chosen',
+          filter:'.goal-check, .goal-mark, .del, .filtered, .edit-input, .tag-add', preventOnFilter:false,
+          delay:180, delayOnTouchOnly:true, fallbackTolerance:4,
+          onStart(){ dragging = true; },
+          onEnd(evt){ dragging = false; moveGoal(evt.item.dataset.id, evt.to.dataset.phase, evt.to); }
+        }));
+      });
+      sortables.push(Sortable.create(board, {
+        handle:'.phase-handle', draggable:'.phase', animation:150, ghostClass:'ghost',
+        onStart(){ dragging = true; },
+        onEnd(){ dragging = false; movePhase(); }
+      }));
+    }
+  }
+
+  const DAY = 86400000;
+  const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+  function timeBar(p, allDone){
+    if (!p.startDate || !p.endDate) return null;
+    const s = new Date(p.startDate + 'T00:00:00'), e = new Date(p.endDate + 'T00:00:00');
+    if (isNaN(s) || isNaN(e) || e < s) return null;
+    const total = Math.round((e - s) / DAY) + 1;
+    const t = today0();
+    const elapsed = Math.round((t - s) / DAY) + 1;
+    const box = document.createElement('div'); box.className = 'tbar';
+    let left, right, pct;
+    if (t < s){
+      const n = Math.round((s - t) / DAY);
+      left = n === 1 ? 'تبدأ بكرة' : `تبدأ بعد ${n} يوم`; right = `${total} يوم`; pct = 0;
+    } else if (t > e){
+      box.classList.add('over');
+      if (!allDone && p.status !== 'done') box.classList.add('late');
+      left = (allDone || p.status === 'done') ? 'اكتملت المدة ✓' : 'انتهت المدة'; right = `${total} يوم`; pct = 100;
+    } else {
+      const remain = total - elapsed;
+      left = `اليوم ${elapsed} من ${total}`; right = remain === 0 ? 'آخر يوم' : `باقي ${remain} يوم`; pct = Math.round(elapsed / total * 100);
+    }
+    box.innerHTML = `<div class="tbar-row"><b></b><span></span></div><div class="tbar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i>${pct>0 && pct<100 ? `<em style="inset-inline-start:${pct}%"></em>` : ''}</div>`;
+    box.querySelector('b').textContent = left; box.querySelector('.tbar-row span').textContent = right;
+    return box;
+  }
+  function cheer(pct){
+    if (pct >= 100) return 'أنجزنا الخطة كاملة، إنجاز يستاهل الفخر 🎉';
+    if (pct >= 75) return 'قربنا نوصل، اللمسات الأخيرة باقية';
+    if (pct >= 50) return 'تجاوزنا نص الطريق، كمّلوا على هالنفس';
+    if (pct >= 25) return 'كل هدف يقربنا أكثر';
+    if (pct > 0) return 'انطلقنا، والبداية دايمًا أصعب خطوة';
+    return 'بداية الرحلة، أول هدف يفتح الطريق';
+  }
+  function goToPhase(id){
+    if (focusPhase && focusPhase !== id){ focusPhase = id; try{localStorage.setItem('plan-focus-phase', id);}catch(e){} render(true); return; }
+    const el = board.querySelector('.phase[data-id="'+id+'"]'); if (!el) return;
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const br = board.getBoundingClientRect(), er = el.getBoundingClientRect();
+    board.scrollBy({left: er.right - br.right, behavior: reduce ? 'auto' : 'smooth'});
+    const top = board.getBoundingClientRect().top + window.scrollY - 90;
+    if (window.scrollY > top) window.scrollTo({top, behavior: reduce ? 'auto' : 'smooth'});
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }
+  function stepPhase(dir){
+    const cards = [...board.querySelectorAll('.phase')]; if (!cards.length) return;
+    const br = board.getBoundingClientRect();
+    // RTL: the first phase sits at the right edge; find the card whose right edge is nearest the board's right edge
+    let cur = 0, best = Infinity;
+    cards.forEach((c,i)=>{ const d = Math.abs(c.getBoundingClientRect().right - br.right); if (d < best){ best = d; cur = i; } });
+    const nx = Math.max(0, Math.min(cards.length-1, cur + dir));
+    goToPhase(cards[nx].dataset.id);
+  }
+  document.getElementById('nav-prev').onclick = () => stepPhase(-1);
+  document.getElementById('nav-next').onclick = () => stepPhase(1);
+  function renderJourney(phases){
+    const j = document.getElementById('journey');
+    if (!phases.length){ j.hidden = true; return; }
+    j.hidden = false;
+    const all = [...state.goals.values()].filter(g=>g.kind!=='section');
+    const doneN = all.filter(g=>g.done).length;
+    const pct = all.length ? Math.round(doneN / all.length * 100) : 0;
+    const cur = phases.find(p=>p.status==='progress');
+    j.innerHTML = '';
+    const top = document.createElement('div'); top.className = 'j-top';
+    const msg = document.createElement('div'); msg.className = 'j-msg';
+    const c = document.createElement('span'); c.className = 'j-cheer'; c.textContent = cheer(pct);
+    const sub = document.createElement('span'); sub.className = 'j-sub';
+    sub.textContent = `${doneN} من ${all.length} هدف مكتمل` + (cur ? ` · نشتغل الحين على مرحلة ${phases.indexOf(cur)}` : '');
+    msg.append(c, sub);
+    const big = document.createElement('div'); big.className = 'j-pct'; big.innerHTML = `${pct}<small>%</small>`;
+    top.append(msg, big);
+    const track = document.createElement('div'); track.className = 'j-track';
+    phases.forEach((p, i) => {
+      const its = goalsOf(p.id).filter(g=>g.kind!=='section');
+      const dn = its.filter(g=>g.done).length;
+      const st = STATUS[p.status] ? p.status : 'todo';
+      const w = its.length ? Math.round(dn / its.length * 100) : (st === 'done' ? 100 : 0);
+      const seg = document.createElement('button'); seg.type = 'button'; seg.className = 'j-seg ' + st; seg.style.cssText = PC(i);
+      seg.onclick = () => { if (view === 'map') selectMapPhase(p.id); else goToPhase(p.id); };
+      seg.title = `${p.name || ''} — ${STATUS[st]} (${dn}/${its.length})`;
+      seg.innerHTML = `<div class="j-bar"><i style="width:${w}%"></i></div><div class="j-lab"><span class="j-dot">${st === 'done' ? '✓' : i}</span><span>مرحلة ${i}</span></div>`;
+      track.append(seg);
+    });
+    j.append(top, track);
+  }
+
+  function fmtDate(iso){
+    if (!iso) return '—';
+    const d = new Date(iso + 'T00:00:00');
+    if (isNaN(d)) return '—';
+    try { return d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', {day:'numeric', month:'short', year:'numeric'}); } catch(e){ return iso; }
+  }
+  function spanText(a, b){
+    if (!a || !b) return '';
+    const days = Math.round((new Date(b) - new Date(a)) / 86400000) + 1;
+    if (!(days > 0)) return '';
+    if (days % 7 === 0) return (days/7) + ' أسابيع';
+    return days + ' يوم';
+  }
+  function datesRow(p){
+    const row = document.createElement('div'); row.className = 'phase-dates';
+    const mk = (key, label) => {
+      const w = document.createElement('label'); w.className = 'date-field';
+      const l = document.createElement('span'); l.className = 'date-label'; l.textContent = label;
+      w.append(l);
+      if (canWrite){
+        const inp = document.createElement('input'); inp.type = 'date'; inp.id = key + '-' + p.id; inp.value = p[key] || '';
+        inp.className = 'date-input';
+        inp.onchange = () => {
+          const v = inp.value;
+          const other = key === 'startDate' ? p.endDate : p.startDate;
+          const s = key === 'startDate' ? v : other, e = key === 'startDate' ? other : v;
+          if (s && e && e < s){ toast('تاريخ النهاية لازم يكون بعد تاريخ البداية'); inp.value = p[key] || ''; return; }
+          state.phases.get(p.id)[key] = v; render();
+          write(()=>db.doc('phases/'+p.id).update({[key]: v}));
+        };
+        w.append(inp);
+      } else {
+        const t = document.createElement('span'); t.className = 'date-val'; t.textContent = fmtDate(p[key]); w.append(t);
+      }
+      return w;
+    };
+    row.append(mk('startDate', 'البداية'), mk('endDate', 'النهاية'));
+    const sp = spanText(p.startDate, p.endDate);
+    if (sp){ const d = document.createElement('span'); d.className = 'date-span'; d.textContent = sp; row.append(d); }
+    return row;
+  }
+
+  function between(prev, next){
+    if (prev!=null && next!=null) return (prev+next)/2;
+    if (prev!=null) return prev+1;
+    if (next!=null) return next-1;
+    return 1;
+  }
+
+  function moveGoal(id, toPhase, ul){
+    const ids = [...ul.querySelectorAll('.goal')].map(li=>li.dataset.id);
+    const idx = ids.indexOf(id);
+    const g = state.goals.get(id); if (!g) return render(true);
+    const prev = idx>0 ? state.goals.get(ids[idx-1])?.order : null;
+    const next = idx<ids.length-1 ? state.goals.get(ids[idx+1])?.order : null;
+    const order = between(prev, next);
+    if (g.phaseId===toPhase && g.order===order) return render(true);
+    g.phaseId = toPhase; g.order = order;
+    render(true);
+    write(()=>db.doc('goals/'+id).update({phaseId:toPhase, order}));
+  }
+
+  function movePhase(){
+    const ids = [...board.querySelectorAll('.phase')].map(s=>s.dataset.id);
+    const changed = ids.filter((id,i) => state.phases.get(id).order !== i+1);
+    ids.forEach((id,i)=>{ state.phases.get(id).order = i+1; });
+    render(true);
+    (async()=>{ for (const id of changed) await write(()=>db.doc('phases/'+id).update({order:state.phases.get(id).order})); })();
+  }
+
+  function addGoal(pid, text, kind, sys){
+    const gs = goalsOf(pid);
+    const order = gs.length ? gs[gs.length-1].order + 1 : 1;
+    const ref = db.collection('goals').doc();
+    const body = {text, phaseId:pid, order, done:false, kind: kind||'goal'}; if (sys){ body.sys = sys; body.systems = [sys]; }
+    state.goals.set(ref.id, body);
+    render();
+    write(()=>ref.set(body));
+  }
+  function deleteGoal(id){ state.goals.delete(id); render(); write(()=>db.doc('goals/'+id).delete()); }
+  async function deletePhase(pid){
+    const gs = goalsOf(pid);
+    state.phases.delete(pid); gs.forEach(g=>state.goals.delete(g.id)); render();
+    for (const g of gs) await write(()=>db.doc('goals/'+g.id).delete());
+    await write(()=>db.doc('phases/'+pid).delete());
+  }
+  $('#add-phase').onclick = () => {
+    const ps = sortedPhases();
+    const order = ps.length ? ps[ps.length-1].order + 1 : 1;
+    const ref = db.collection('phases').doc();
+    state.phases.set(ref.id, {name:'مرحلة جديدة', order, status:'todo'});
+    render();
+    write(()=>ref.set({name:'مرحلة جديدة', order, status:'todo'}));
+  };
+
+  function applyCollection(map, snap){
+    map.clear();
+    snap.docs.forEach(d => { if (d.exists) map.set(d.id, {...d.data()}); });
+  }
+
+  // ---- دخول بالرمز: ضيف (عرض فقط) / مدير (جميع الصلاحيات) ----
+  const DEFAULT_ACCESS = { guest: 'f7ea3674c58c417cc4d354d21b92540eb2789ad11211fd53103813b382825bb3', admin: '058600888003642dd7a5ebf31d5652dff397325e0d1605c4c38462a4d1899568' };
+  let access = null, accessReady = false, role = null, dbCanWrite = false;
+  const SKEY = 'rasd-plan-session';
+  async function hashCode(c){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('rasd-plan:' + c.trim())); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+  const appEls = () => [...document.body.children].filter(el => el.id !== 'login' && el.id !== 'codes-dlg' && el.tagName !== 'SCRIPT');
+  function lock(){ role = null; canWrite = false; $('#login').hidden = false; appEls().forEach(el => el.setAttribute('inert','')); $('#band-auth').hidden = true; setTimeout(()=>{ const i=$('#login-code'); if(i) i.focus(); }, 30); render(); }
+  function unlock(r){
+    role = r; canWrite = r === 'admin' && dbCanWrite;
+    $('#login').hidden = true; appEls().forEach(el => el.removeAttribute('inert'));
+    $('#band-auth').hidden = false;
+    $('#role-badge').textContent = r === 'admin' ? 'مدير · جميع الصلاحيات' : 'ضيف · عرض فقط';
+    $('#codes-btn').hidden = !(r === 'admin' && dbCanWrite);
+    $('#export-btn').hidden = !(r === 'admin' && window.__planExport);
+    if (window.__planDirty) window.__planDirty();
+    render();
+  }
+  function restoreSession(){
+    if (!accessReady) return;
+    let ses = null; try { ses = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch(e){}
+    if (ses && access[ses.role] && ses.h === access[ses.role]) { if (role !== ses.role) unlock(ses.role); else if (role) unlock(role); }
+    else { try{ localStorage.removeItem(SKEY); }catch(e){} if (role || $('#login').hidden) lock(); }
+  }
+  $('#login-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const inp = $('#login-code'), err = $('#login-err'), btn = $('#login-go');
+    const v = inp.value.trim(); if (!v) return;
+    if (!accessReady){ err.textContent = 'لحظة، جاري تحميل الخطة…'; return; }
+    btn.disabled = true; err.textContent = '';
+    const h = await hashCode(v);
+    btn.disabled = false;
+    const r = h === access.admin ? 'admin' : h === access.guest ? 'guest' : null;
+    if (!r){ err.textContent = 'الرمز غير صحيح'; inp.select(); return; }
+    try { localStorage.setItem(SKEY, JSON.stringify({role:r, h})); } catch(e){}
+    inp.value = ''; unlock(r);
+  });
+  $('#export-btn').addEventListener('click', () => { if (window.__planExport) window.__planExport(); });
+  $('#logout-btn').addEventListener('click', () => { try{ localStorage.removeItem(SKEY); }catch(e){} lock(); });
+  $('#codes-btn').addEventListener('click', () => { $('#codes-err').textContent=''; $('#code-guest').value=''; $('#code-admin').value=''; $('#codes-dlg').hidden = false; $('#code-guest').focus(); });
+  $('#codes-cancel').addEventListener('click', () => { $('#codes-dlg').hidden = true; });
+  $('#codes-dlg').addEventListener('keydown', e => { if (e.key === 'Escape') $('#codes-dlg').hidden = true; });
+  $('#codes-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const g = $('#code-guest').value.trim(), a = $('#code-admin').value.trim(), err = $('#codes-err');
+    if (!g && !a){ err.textContent = 'اكتب رمزًا جديدًا واحدًا على الأقل'; return; }
+    if ((g && g.length < 6) || (a && a.length < 6)){ err.textContent = 'الرمز لازم يكون 6 خانات على الأقل'; return; }
+    if (g && a && g === a){ err.textContent = 'رمز الضيف لازم يختلف عن رمز المدير'; return; }
+    const next = { guest: g ? await hashCode(g) : access.guest, admin: a ? await hashCode(a) : access.admin };
+    if (next.guest === next.admin){ err.textContent = 'رمز الضيف لازم يختلف عن رمز المدير'; return; }
+    try {
+      await db.doc('meta/access').set(next);
+      try { localStorage.setItem(SKEY, JSON.stringify({role:'admin', h: next.admin})); } catch(e){}
+      access = next; $('#codes-dlg').hidden = true; toast('تم تغيير الرموز');
+    } catch(x){ err.textContent = 'تعذّر الحفظ، حاول مرة ثانية'; }
+  });
+  lock();
+
+  (async function start(){
+    if (!window.claude || !window.claude.use){ setStatus('افتح الصفحة من رابطها في Claude لعرض الخطة المشتركة.', true); $('#summary').textContent=''; return; }
+    const [dbNs, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    db = dbNs;
+    claude.use('downloads').then(d => { dl = d; if (d) render(true); }).catch(()=>{});
+    if (!db){ setStatus('ما تقدر تشوف الخطة المشتركة من هنا. سجّل الدخول وافتح الرابط مرة ثانية.', true); $('#summary').textContent=''; return; }
+    let can = null;
+    try { can = user ? await user.can('data.write') : null; } catch(e){}
+    dbCanWrite = can !== false;
+    canWrite = false;
+    db.doc('meta/access').onSnapshot(s => {
+      const d = s.exists ? s.data() : null;
+      access = { guest: (d && d.guest) || DEFAULT_ACCESS.guest, admin: (d && d.admin) || DEFAULT_ACCESS.admin };
+      accessReady = true; restoreSession();
+    }, () => { access = {...DEFAULT_ACCESS}; accessReady = true; restoreSession(); });
+
+    const timer = setTimeout(()=>setStatus('الخطة ما وصلت بعد، تأكد من الاتصال.', true), 10000);
+    const ok = () => { if (loaded.phases && loaded.goals){ clearTimeout(timer); setStatus(''); } };
+    const fail = () => { clearTimeout(timer); setStatus('انقطع الاتصال بالخطة، حدّث الصفحة لاحقًا.', true); };
+
+    db.doc('meta/plan').onSnapshot(s => { if (s.exists && s.data().title) { state.title = s.data().title; render(); } }, ()=>{});
+    db.collection('phases').onSnapshot(s => { applyCollection(state.phases, s); if(!s.metadata.fromCache) loaded.phases=true; ok(); render(); }, fail);
+    db.collection('goals').onSnapshot(s => { applyCollection(state.goals, s); if(!s.metadata.fromCache) loaded.goals=true; ok(); render(); }, fail);
+  })();
+})();
+</script>
+
+</body></html>
